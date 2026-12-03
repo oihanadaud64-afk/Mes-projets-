@@ -15,6 +15,7 @@ export const CLIPS = {
   c12: { mod: 'apartment', t0: 0, dur: 5 },
   c13: { mod: 'apartment', t0: 5, dur: 5 },
   c14: { mod: 'street', t0: -3, dur: 3 },
+  casting: { mod: 'casting', t0: 0, dur: 2 },
 };
 let cur = null;
 window.CLIPS = CLIPS;

@@ -1,196 +1,195 @@
 // Personnages cubiques : Nino (avec vieillissement), passants, Bip, animaux.
 import { THREE, box, mat, lerp, clamp, boxGeo } from './engine.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const C = THREE.Color;
 const mix = (a, b, t) => '#' + new C(a).lerp(new C(b), clamp(t)).getHexString();
 
-// ---------------- Visage dessiné (texture animée) ----------------
+// ---------------- Visage dessiné (style décalque lisse) ----------------
+const R2 = (x, a, b, c, d) => { x.beginPath(); x.ellipse(a, b, c, d, 0, 0, Math.PI * 2); x.fill(); };
 export class Face {
   constructor(o = {}) {
-    this.c = document.createElement('canvas'); this.c.width = this.c.height = 256;
-    this.x = this.c.getContext('2d');
+    this.c = document.createElement('canvas'); this.c.width = this.c.height = 512;
+    this.x = this.c.getContext('2d'); this.x.scale(2, 2);
     this.tex = new THREE.CanvasTexture(this.c); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
-    this.o = Object.assign({ skin: '#f2c49b', iris: '#4a2a14', hair: '#5a3a22', freckles: true, lash: false, lips: '#b5524a' }, o);
-    this.s = { lookX: 0, lookY: 0, blink: 0, winkL: 0, brow: 0, browY: 0, mouth: 'smile', open: 0, age: 0, stubble: 0, mustache: 0, wrinkles: 0, blush: 0, sweat: 0, pupil: 1 };
+    this.o = Object.assign({ skin: '#f2c49b', iris: '#2a1a10', hair: '#5a3a22', freckles: false }, o);
+    this.s = { lookX: 0, lookY: 0, blink: 0, winkL: 0, brow: 0, mouth: 'smile', open: 0, age: 0, stubble: 0, mustache: 0, wrinkles: 0, blush: 0, sweat: 0, pupil: 1, eyeSize: 1 };
     this.draw();
   }
   set(p) { Object.assign(this.s, p); this.draw(); }
   draw() {
-    const x = this.x, s = this.s, o = this.o;
+    const x = this.x, s = this.s, o = this.o, ink = '#1b1410';
     x.fillStyle = o.skin; x.fillRect(0, 0, 256, 256);
-    // ombrage doux bas du visage
-    const g = x.createLinearGradient(0, 140, 0, 256); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(90,40,20,0.10)');
-    x.fillStyle = g; x.fillRect(0, 0, 256, 256);
-    if (o.freckles && s.age < 0.5) { x.fillStyle = 'rgba(170,95,60,0.55)'; for (const [a, b] of [[62, 150], [74, 158], [86, 149], [170, 150], [182, 158], [194, 149]]) x.fillRect(a, b, 7, 7); }
-    if (s.blush > 0) { x.fillStyle = `rgba(240,90,90,${0.35 * s.blush})`; x.fillRect(46, 150, 40, 18); x.fillRect(170, 150, 40, 18); }
-    // barbe de 3 jours
-    if (s.stubble > 0) {
-      x.fillStyle = `rgba(80,60,50,${0.28 * s.stubble})`; x.fillRect(40, 172, 176, 84); x.fillRect(20, 140, 24, 116); x.fillRect(212, 140, 24, 116);
-      x.fillStyle = `rgba(60,40,30,${0.25 * s.stubble})`; for (let i = 0; i < 60; i++) { const a = 30 + ((i * 53) % 196), b = 176 + ((i * 37) % 76); x.fillRect(a, b, 5, 5); }
-    }
-    // rides
-    if (s.wrinkles > 0) {
-      x.fillStyle = `rgba(120,70,50,${0.45 * s.wrinkles})`;
-      x.fillRect(70, 38, 116, 5); x.fillRect(84, 54, 88, 5);
-      x.fillRect(26, 104, 16, 4); x.fillRect(24, 116, 18, 4); x.fillRect(214, 104, 16, 4); x.fillRect(214, 116, 18, 4);
-      x.fillRect(66, 176, 6, 26); x.fillRect(184, 176, 6, 26);
-    }
-    // yeux
-    const eyeY = 98 + s.browY * 0, eh = 46, ew = 52;
-    const drawEye = (cx, blink) => {
-      const h = Math.max(4, eh * (1 - clamp(blink)));
-      x.fillStyle = '#ffffff'; x.fillRect(cx - ew / 2, eyeY + (eh - h) / 2, ew, h);
-      if (h > 10) {
-        const iw = 26 * s.pupil, ih = Math.min(h, 34 * s.pupil);
-        const ix = cx - iw / 2 + s.lookX * 12, iy = eyeY + eh / 2 - ih / 2 + s.lookY * 7;
-        x.fillStyle = o.iris; x.fillRect(ix, iy, iw, ih);
-        x.fillStyle = '#120804'; x.fillRect(ix + iw * 0.25, iy + ih * 0.22, iw * 0.5, ih * 0.56);
-        x.fillStyle = '#ffffff'; x.fillRect(ix + 3, iy + 3, 9, 9);
-      } else { x.fillStyle = '#3a2216'; x.fillRect(cx - ew / 2, eyeY + eh / 2 - 3, ew, 6); }
-      if (s.age > 0.45) { x.fillStyle = 'rgba(150,90,70,0.35)'; x.fillRect(cx - ew / 2, eyeY + eh + 2, ew, 5); }
-    };
-    drawEye(78, Math.max(s.blink, s.winkL)); drawEye(178, s.blink);
-    // sourcils (brow: -1 fâché, 0 neutre, 1 surpris/inquiet)
     const hair = s.hairColor ?? o.hair;
-    x.save(); x.fillStyle = hair;
-    const by = eyeY - 22 - s.brow * 12;
-    x.translate(78, by); x.rotate(s.brow < 0 ? -s.brow * 0.35 : -s.brow * 0.18); x.fillRect(-32, -8, 64, 16); x.restore();
-    x.save(); x.fillStyle = hair; x.translate(178, by); x.rotate(s.brow < 0 ? s.brow * 0.35 : s.brow * 0.18); x.fillRect(-32, -8, 64, 16); x.restore();
-    // nez
-    x.fillStyle = 'rgba(160,80,50,0.35)'; x.fillRect(116, 140, 24, 22); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(116, 140, 8, 10);
-    // moustache
-    if (s.mustache > 0) { x.fillStyle = hair; x.globalAlpha = clamp(s.mustache); x.fillRect(78, 166, 100, 20); x.fillRect(70, 180, 20, 14); x.fillRect(166, 180, 20, 14); x.globalAlpha = 1; }
-    // bouche
-    const my = 198, open = clamp(s.open);
-    x.fillStyle = '#5a1a14';
-    switch (s.mouth) {
-      case 'smile': if (open > 0.05) { this.openMouth(128, my, 64, 10 + open * 34); } else { x.fillRect(92, my, 72, 9); x.fillRect(82, my - 9, 12, 9); x.fillRect(162, my - 9, 12, 9); } break;
-      case 'grin': x.fillRect(84, my - 6, 88, 26); x.fillStyle = '#ffffff'; x.fillRect(90, my - 4, 76, 9); x.fillStyle = '#d65a5a'; x.fillRect(100, my + 10, 56, 8); break;
-      case 'smirk': x.fillRect(110, my, 54, 9); x.fillRect(162, my - 10, 12, 10); break;
-      case 'flat': x.fillRect(100, my + 2, 56, 8); break;
-      case 'frown': x.fillRect(96, my, 64, 9); x.fillRect(86, my + 9, 12, 9); x.fillRect(158, my + 9, 12, 9); break;
-      case 'o': this.openMouth(128, my + 4, 30 + open * 6, 24 + open * 20); break;
-      case 'scream': this.openMouth(128, my + 2, 76, 46); break;
-      case 'wavy': for (let i = 0; i < 6; i++) x.fillRect(90 + i * 13, my + (i % 2 ? 6 : 0), 14, 8); break;
-      default: x.fillRect(92, my, 72, 9);
+    if (s.stubble > 0) { x.fillStyle = `rgba(70,50,40,${0.16 * s.stubble})`; R2(x, 128, 200, 70, 40); }
+    if (o.freckles && s.age < 0.3) { x.fillStyle = 'rgba(175,100,65,0.55)'; for (const [a, b] of [[84, 146], [92, 152], [100, 145], [156, 146], [164, 152], [172, 145]]) R2(x, a, b, 2.6, 2.6); }
+    if (s.blush > 0) { x.fillStyle = `rgba(240,100,100,${0.35 * s.blush})`; R2(x, 80, 150, 16, 8); R2(x, 176, 150, 16, 8); }
+    // yeux
+    const es = 17 * s.eyeSize, ey = 112;
+    const eye = (cx, bl, side) => {
+      const h = es * (1 - clamp(bl));
+      if (h < 2.5) { x.strokeStyle = ink; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx - es, ey + 2); x.quadraticCurveTo(cx, ey + 8, cx + es, ey + 2); x.stroke(); return; }
+      x.fillStyle = ink; R2(x, cx, ey, es + 3.5, h + 3.5);
+      x.fillStyle = '#ffffff'; R2(x, cx, ey, es, h);
+      const pr = 8.5 * s.pupil;
+      x.fillStyle = ink; R2(x, cx + s.lookX * es * 0.45, ey + s.lookY * h * 0.4, pr, Math.min(pr, h * 0.85));
+      x.fillStyle = '#ffffff'; R2(x, cx + s.lookX * es * 0.45 - pr * 0.35, ey + s.lookY * h * 0.4 - pr * 0.4, pr * 0.3, pr * 0.3);
+    };
+    eye(96, Math.max(s.blink, s.winkL), -1); eye(160, s.blink, 1);
+    if (s.age > 0.5) { x.strokeStyle = `rgba(120,70,50,${0.6 * s.wrinkles})`; x.lineWidth = 2; for (const cx of [96, 160]) { x.beginPath(); x.arc(cx, ey + 4, es + 8, 0.3 * Math.PI, 0.7 * Math.PI); x.stroke(); } }
+    // sourcils
+    x.strokeStyle = hair === '#f1f1ee' || s.age > 0.8 ? '#cfcac0' : ink; x.lineWidth = 4.5; x.lineCap = 'round';
+    const by = ey - es - 12 - s.brow * 6;
+    for (const [cx, sd] of [[96, -1], [160, 1]]) {
+      const tilt = s.brow < 0 ? -s.brow * 7 : -s.brow * 3; // fâché : intérieur bas
+      x.beginPath(); x.moveTo(cx - 13, by + (sd < 0 ? 0 : tilt)); x.quadraticCurveTo(cx, by - 6, cx + 13, by + (sd < 0 ? tilt : 0)); x.stroke();
     }
-    if (s.sweat > 0) { x.fillStyle = `rgba(140,200,255,${s.sweat})`; x.fillRect(222, 60, 14, 22); x.fillRect(226, 82, 8, 8); }
+    // rides du front
+    if (s.wrinkles > 0) { x.strokeStyle = `rgba(120,70,50,${0.5 * s.wrinkles})`; x.lineWidth = 2; for (const yy of [48, 58]) { x.beginPath(); x.moveTo(100, yy); x.quadraticCurveTo(128, yy - 4, 156, yy); x.stroke(); } }
+    // moustache (deux boucles)
+    const my = 172;
+    if (s.mustache > 0) {
+      x.fillStyle = hair; x.globalAlpha = clamp(s.mustache);
+      x.beginPath(); x.moveTo(128, my - 10);
+      x.bezierCurveTo(112, my - 18, 92, my - 10, 92, my + 2); x.bezierCurveTo(86, my - 2, 82, my - 6, 84, my - 10);
+      x.bezierCurveTo(80, my + 6, 100, my + 10, 128, my - 2);
+      x.bezierCurveTo(156, my + 10, 176, my + 6, 172, my - 10); x.bezierCurveTo(174, my - 6, 170, my - 2, 164, my + 2);
+      x.bezierCurveTo(164, my - 10, 144, my - 18, 128, my - 10); x.fill(); x.globalAlpha = 1;
+    }
+    // bouche
+    const mo = clamp(s.open), mY = s.mustache > 0 ? 186 : 180;
+    x.fillStyle = '#3a0d0a'; x.strokeStyle = ink; x.lineWidth = 4; x.lineCap = 'round';
+    const dMouth = (w, h) => { // bouche ouverte en "D" avec langue
+      x.beginPath(); x.moveTo(128 - w, mY); x.lineTo(128 + w, mY); x.quadraticCurveTo(128 + w, mY + h * 1.3, 128, mY + h * 1.3); x.quadraticCurveTo(128 - w, mY + h * 1.3, 128 - w, mY); x.closePath(); x.fill();
+      x.save(); x.clip(); x.fillStyle = '#e2585a'; R2(x, 128 + w * 0.15, mY + h * 1.3, w * 0.6, h * 0.55); x.fillStyle = '#ffffff'; x.fillRect(128 - w, mY, w * 2, Math.min(5, h * 0.3)); x.restore();
+    };
+    switch (s.mouth) {
+      case 'smile': if (mo > 0.05) dMouth(14 + mo * 4, 6 + mo * 12); else { x.beginPath(); x.moveTo(112, mY); x.quadraticCurveTo(128, mY + 12, 144, mY); x.stroke(); } break;
+      case 'grin': dMouth(18, 12); break;
+      case 'smirk': x.beginPath(); x.moveTo(116, mY + 4); x.quadraticCurveTo(134, mY + 8, 146, mY - 4); x.stroke(); break;
+      case 'flat': x.beginPath(); x.moveTo(116, mY + 4); x.lineTo(140, mY + 4); x.stroke(); break;
+      case 'frown': x.beginPath(); x.moveTo(114, mY + 10); x.quadraticCurveTo(128, mY - 2, 142, mY + 10); x.stroke(); break;
+      case 'o': x.fillStyle = ink; R2(x, 128, mY + 6, 8 + mo * 3, 9 + mo * 6); x.fillStyle = '#3a0d0a'; R2(x, 128, mY + 6, 5 + mo * 3, 6 + mo * 6); break;
+      case 'scream': dMouth(22, 18); break;
+      case 'wavy': x.beginPath(); x.moveTo(110, mY + 4); for (let i = 1; i <= 6; i++) x.lineTo(110 + i * 6, mY + 4 + (i % 2 ? -4 : 4)); x.stroke(); break;
+      default: x.beginPath(); x.moveTo(112, mY); x.quadraticCurveTo(128, mY + 12, 144, mY); x.stroke();
+    }
+    if (s.sweat > 0) { x.fillStyle = `rgba(130,200,255,${s.sweat})`; x.beginPath(); x.moveTo(196, 70); x.quadraticCurveTo(206, 92, 196, 96); x.quadraticCurveTo(186, 92, 196, 70); x.fill(); }
     this.tex.needsUpdate = true;
-  }
-  openMouth(cx, cy, w, h) {
-    const x = this.x;
-    x.fillStyle = '#4a0f0c'; x.fillRect(cx - w / 2, cy - h / 2, w, h);
-    x.fillStyle = '#ffffff'; if (h > 18) x.fillRect(cx - w / 2 + 4, cy - h / 2, w - 8, 7);
-    x.fillStyle = '#d65a5a'; if (h > 24) x.fillRect(cx - w / 3, cy + h / 2 - 10, (w * 2) / 3, 10);
   }
 }
 
-// ---------------- Personnage cubique générique ----------------
-// Unités : hauteur ≈ 2.6 (jambes .85, torse .95, tête .8)
+// ---------------- Personnage cubique générique (style avatar lisse) ----------------
+// Hauteur ≈ 2.65 : jambes 1.0, torse 1.0, tête 0.62 (cube arrondi)
+const HY = 1.0;
+const plastic = (color, o = {}) => new THREE.MeshStandardMaterial({ color: new C(color), roughness: o.rough ?? 0.45, metalness: o.metal ?? 0, emissive: new C(o.emissive ?? '#000000'), emissiveIntensity: o.ei ?? 1 });
+const rgeoCache = new Map();
+export function rgeo(w, h, d, r = 0.05) { const k = [w, h, d, r].join(); if (!rgeoCache.has(k)) rgeoCache.set(k, new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01))); return rgeoCache.get(k); }
+export function rbox(parent, w, h, d, material, x = 0, y = 0, z = 0, r = 0.05) {
+  const m = new THREE.Mesh(rgeo(w, h, d, r), typeof material === 'string' ? plastic(material) : material);
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; if (parent) parent.add(m); return m;
+}
+export { plastic };
+
 export function makeBlocky(cfg = {}) {
   const c = Object.assign({
     skin: '#f2c49b', hair: '#5a3a22', shirt: '#ffc928', sleeve: null, pants: '#3c6fb4', shoes: '#f4f4f4',
-    cap: null, capBack: true, hairStyle: 'short', iris: '#4a2a14', freckles: false, badge: false, logo: false, scale: 1,
+    cap: null, capBack: true, hairStyle: 'short', iris: '#2a1a10', freckles: false, badge: false, logo: false, scale: 1,
     belly: 0, skirt: null, hat: null, apron: null,
   }, cfg);
   const root = new THREE.Group();
-  const P = {}; // parties
-  const hips = new THREE.Group(); hips.position.y = 0.85; root.add(hips); P.hips = hips;
+  const P = {};
+  const TW = 0.88 + c.belly, TD = 0.44 + c.belly * 0.6;
+  const hips = new THREE.Group(); hips.position.y = HY; root.add(hips); P.hips = hips;
   const spine = new THREE.Group(); hips.add(spine); P.spine = spine;
-  P.torso = box(spine, 0.8 + c.belly, 0.95, 0.45 + c.belly, c.shirt, 0, 0.475, 0, { smooth: true });
-  if (c.badge) { P.badge = box(spine, 0.2, 0.1, 0.03, '#ffffff', 0.2, 0.72, 0.235 + c.belly / 2, { smooth: true, map: null }); box(spine, 0.14, 0.03, 0.035, '#e63b2e', 0.2, 0.72, 0.24 + c.belly / 2, { map: null }); }
-  if (c.logo) { // pizza-fusée dans le dos
-    box(spine, 0.34, 0.34, 0.02, '#e63b2e', 0, 0.55, -0.235, { map: null });
-    box(spine, 0.22, 0.22, 0.025, '#ffb84a', 0, 0.55, -0.24, { map: null });
-    box(spine, 0.06, 0.06, 0.03, '#c0392b', -0.05, 0.58, -0.25, { map: null }); box(spine, 0.06, 0.06, 0.03, '#c0392b', 0.05, 0.5, -0.25, { map: null });
+  const shirtM = plastic(c.shirt), sleeveM = c.sleeve ? plastic(c.sleeve) : shirtM, skinM = plastic(c.skin, { rough: 0.55 });
+  P.shirtM = shirtM; P.sleeveM = sleeveM; P.skinM = skinM;
+  P.torso = rbox(spine, TW, 1.0, TD, shirtM, 0, 0.5, 0, 0.06);
+  if (c.badge) { rbox(spine, 0.2, 0.1, 0.03, '#ffffff', 0.2, 0.78, TD / 2 + 0.005, 0.012); rbox(spine, 0.13, 0.03, 0.035, '#e63b2e', 0.2, 0.78, TD / 2 + 0.008, 0.01); }
+  if (c.zip) rbox(spine, 0.04, 0.9, 0.03, c.zip, 0, 0.5, TD / 2 + 0.005, 0.01);
+  if (c.logo) {
+    rbox(spine, 0.36, 0.36, 0.03, '#e63b2e', 0, 0.58, -TD / 2 - 0.005, 0.03);
+    rbox(spine, 0.24, 0.24, 0.035, '#ffb84a', 0, 0.58, -TD / 2 - 0.01, 0.03);
+    rbox(spine, 0.06, 0.06, 0.04, '#c0392b', -0.05, 0.62, -TD / 2 - 0.02, 0.015); rbox(spine, 0.06, 0.06, 0.04, '#c0392b', 0.05, 0.53, -TD / 2 - 0.02, 0.015);
   }
-  if (c.apron) box(spine, 0.66, 0.8, 0.03, c.apron, 0, 0.4, 0.24 + c.belly / 2, { smooth: true });
-  if (c.collar) box(spine, 0.82, 0.12, 0.47, c.collar, 0, 0.92, 0, { smooth: true });
-  // cou + tête
-  const neck = new THREE.Group(); neck.position.y = 0.95; spine.add(neck); P.neck = neck;
+  if (c.apron) rbox(spine, TW * 0.8, 0.85, 0.03, c.apron, 0, 0.42, TD / 2 + 0.005, 0.02);
+  if (c.collar) rbox(spine, TW + 0.02, 0.12, TD + 0.02, c.collar, 0, 0.95, 0, 0.04);
+  // cou + tête arrondie
+  const neck = new THREE.Group(); neck.position.y = 1.0; spine.add(neck); P.neck = neck;
   const face = new Face({ skin: c.skin, iris: c.iris, hair: c.hair, freckles: c.freckles });
-  const skinM = mat(c.skin, { smooth: true, unique: true });
-  const faceM = new THREE.MeshStandardMaterial({ map: face.tex, roughness: 0.7 });
-  const head = new THREE.Mesh(boxGeo(0.8, 0.8, 0.8), [skinM, skinM, skinM, skinM, faceM, skinM]);
-  head.position.y = 0.4; head.castShadow = head.receiveShadow = true; neck.add(head);
-  P.head = head; P.face = face; P.skinM = skinM;
-  // cheveux
-  const hairM = mat(c.hair, { unique: true });
-  P.hairM = hairM; P.hairParts = [];
+  const faceM = new THREE.MeshStandardMaterial({ map: face.tex, roughness: 0.55 });
+  const HS = 0.62;
+  const head = new THREE.Mesh(rgeo(HS, HS, HS, 0.11), [skinM, skinM, skinM, skinM, faceM, skinM]);
+  head.position.y = HS / 2 + 0.02; head.castShadow = head.receiveShadow = true; neck.add(head);
+  P.head = head; P.face = face;
+  const hairM = plastic(c.hair, { rough: 0.7 }); P.hairM = hairM; P.hairParts = [];
   if (c.hairStyle !== 'none') {
-    P.hairParts.push(box(head, 0.84, 0.16, 0.84, 0, 0, 0.36, -0.01, { material: hairM }));
-    P.hairParts.push(box(head, 0.84, 0.5, 0.12, 0, 0, 0.12, -0.38, { material: hairM }));
-    P.hairParts.push(box(head, 0.06, 0.3, 0.6, 0, -0.42, 0.22, -0.1, { material: hairM }));
-    P.hairParts.push(box(head, 0.06, 0.3, 0.6, 0, 0.42, 0.22, -0.1, { material: hairM }));
-    if (c.hairStyle === 'long') { P.hairParts.push(box(head, 0.86, 0.9, 0.16, 0, 0, -0.2, -0.38, { material: hairM })); }
-    if (c.hairStyle === 'bun') P.hairParts.push(box(head, 0.34, 0.3, 0.34, 0, 0, 0.55, -0.15, { material: hairM }));
-    if (c.hairStyle === 'fringe') P.hairParts.push(box(head, 0.84, 0.12, 0.1, 0, 0, 0.32, 0.39, { material: hairM }));
+    P.hairParts.push(rbox(head, HS + 0.04, 0.14, HS + 0.04, hairM, 0, HS / 2 - 0.03, -0.01, 0.05));
+    P.hairParts.push(rbox(head, HS + 0.04, 0.42, 0.1, hairM, 0, 0.08, -HS / 2 - 0.01, 0.04));
+    P.hairParts.push(rbox(head, 0.06, 0.24, 0.42, hairM, -HS / 2 - 0.01, 0.17, -0.1, 0.02));
+    P.hairParts.push(rbox(head, 0.06, 0.24, 0.42, hairM, HS / 2 + 0.01, 0.17, -0.1, 0.02));
+    if (c.hairStyle === 'long') P.hairParts.push(rbox(head, HS + 0.06, 0.75, 0.14, hairM, 0, -0.18, -HS / 2 - 0.02, 0.05));
+    if (c.hairStyle === 'bun') P.hairParts.push(rbox(head, 0.28, 0.24, 0.28, hairM, 0, HS / 2 + 0.12, -0.12, 0.08));
+    if (c.hairStyle === 'fringe') P.hairParts.push(rbox(head, HS + 0.04, 0.1, 0.08, hairM, 0, HS / 2 - 0.06, HS / 2 - 0.01, 0.03));
   }
   if (c.cap) {
-    P.capM = mat(c.cap, { unique: true, smooth: true });
+    P.capM = plastic(c.cap, { rough: 0.5 });
     P.cap = new THREE.Group(); head.add(P.cap);
-    box(P.cap, 0.88, 0.22, 0.88, 0, 0, 0.47, 0, { material: P.capM });
-    box(P.cap, 0.7, 0.06, 0.36, 0, 0, 0.38, c.capBack ? -0.6 : 0.6, { material: P.capM });
-    box(P.cap, 0.2, 0.08, 0.2, 0, 0, 0.6, 0, { material: P.capM });
+    rbox(P.cap, HS + 0.06, 0.2, HS + 0.06, P.capM, 0, HS / 2 + 0.05, 0, 0.07);
+    rbox(P.cap, 0.5, 0.05, 0.3, P.capM, 0, HS / 2 - 0.02, c.capBack ? -HS / 2 - 0.13 : HS / 2 + 0.13, 0.02);
+    rbox(P.cap, 0.12, 0.06, 0.12, P.capM, 0, HS / 2 + 0.17, 0, 0.03);
   }
-  if (c.hat === 'bellhop') { box(head, 0.5, 0.25, 0.5, '#d63a2e', 0, 0.52, 0); }
-  if (c.hat === 'chef') { box(head, 0.84, 0.1, 0.84, '#ffffff', 0, 0.45, 0, { smooth: true }); box(head, 0.7, 0.45, 0.7, '#ffffff', 0, 0.72, 0, { smooth: true }); }
-  if (c.hat === 'beanie') box(head, 0.86, 0.3, 0.86, c.hatColor ?? '#c0392b', 0, 0.42, 0);
-  // lunettes (3D)
+  if (c.hat === 'chef') { const w = plastic('#fbfaf6', { rough: 0.8 }); rbox(head, HS + 0.08, 0.16, HS + 0.08, w, 0, HS / 2 + 0.06, 0, 0.06); for (const [a, b] of [[-0.15, -0.1], [0.15, -0.1], [0, 0.12], [-0.12, 0.13], [0.12, 0.13]]) rbox(head, 0.36, 0.42, 0.36, w, a, HS / 2 + 0.33, b, 0.16); }
+  if (c.hat === 'beanie') rbox(head, HS + 0.06, 0.26, HS + 0.06, c.hatColor ?? '#c0392b', 0, HS / 2 + 0.02, 0, 0.1);
+  // lunettes rondes
   P.glasses = new THREE.Group(); head.add(P.glasses); P.glasses.visible = false;
-  const gm = mat('#2b2b2b', { map: null, metal: 0.6, rough: 0.3 });
-  for (const sx of [-1, 1]) {
-    const gx = sx * 0.19;
-    box(P.glasses, 0.26, 0.04, 0.03, 0, gx, 0.17, 0.42, { material: gm, cast: false }); box(P.glasses, 0.26, 0.04, 0.03, 0, gx, -0.05, 0.42, { material: gm, cast: false });
-    box(P.glasses, 0.04, 0.22, 0.03, 0, gx - 0.12, 0.06, 0.42, { material: gm, cast: false }); box(P.glasses, 0.04, 0.22, 0.03, 0, gx + 0.12, 0.06, 0.42, { material: gm, cast: false });
-  }
-  box(P.glasses, 0.12, 0.03, 0.03, 0, 0, 0.1, 0.42, { material: gm, cast: false });
-  // bras
-  const shirtM = mat(c.shirt, { smooth: true, unique: true });
-  const sleeveM = c.sleeve ? mat(c.sleeve, { smooth: true, unique: true }) : shirtM;
-  P.torso.material = shirtM; P.shirtM = shirtM; P.sleeveM = sleeveM;
+  const gm = plastic('#2b2b2b', { metal: 0.6, rough: 0.3 });
+  for (const sx of [-1, 1]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.014, 8, 24), gm); ring.position.set(sx * 0.125, 0.07, HS / 2 + 0.02); P.glasses.add(ring); }
+  rbox(P.glasses, 0.08, 0.02, 0.02, gm, 0, 0.09, HS / 2 + 0.02, 0.005);
+  // bras (pavés pleine hauteur, mains de couleur peau)
+  const AW = 0.4;
   for (const side of ['L', 'R']) {
     const sx = side === 'L' ? 1 : -1;
-    const sh = new THREE.Group(); sh.position.set(sx * (0.56 + c.belly / 2), 0.86, 0); spine.add(sh);
-    box(sh, 0.3, 0.72, 0.32, 0, 0, -0.33, 0, { material: sleeveM });
-    const hand = box(sh, 0.28, 0.22, 0.3, 0, 0, -0.8, 0, { material: skinM });
+    const sh = new THREE.Group(); sh.position.set(sx * (TW / 2 + AW / 2 + 0.01), 0.92, 0); spine.add(sh);
+    rbox(sh, AW, 0.78, AW, sleeveM, 0, -0.33, 0, 0.05);
+    const hand = rbox(sh, AW - 0.02, 0.22, AW - 0.02, skinM, 0, -0.82, 0, 0.05);
     P['arm' + side] = sh; P['hand' + side] = hand;
   }
   // jambes
+  const pantsM = plastic(c.pants), shoeM = plastic(c.shoes, { rough: 0.5 });
   for (const side of ['L', 'R']) {
     const sx = side === 'L' ? 1 : -1;
-    const hp = new THREE.Group(); hp.position.set(sx * 0.2, 0, 0); hips.add(hp);
-    box(hp, 0.38, 0.72, 0.42, c.pants, 0, -0.36, 0, { smooth: true });
-    box(hp, 0.4, 0.15, 0.5, c.shoes, 0, -0.78, 0.04, { smooth: true });
+    const hp = new THREE.Group(); hp.position.set(sx * (TW / 4 + 0.005), 0, 0); hips.add(hp);
+    rbox(hp, TW / 2 - 0.02, 0.86, 0.42, pantsM, 0, -0.43, 0, 0.05);
+    rbox(hp, TW / 2 - 0.01, 0.16, 0.48, shoeM, 0, -0.92, 0.03, 0.05);
     P['leg' + side] = hp;
   }
-  if (c.skirt) box(hips, 0.9, 0.45, 0.55, c.skirt, 0, -0.18, 0, { smooth: true });
+  if (c.skirt) rbox(hips, TW + 0.08, 0.5, TD + 0.1, c.skirt, 0, -0.2, 0, 0.05);
   root.scale.setScalar(c.scale);
 
   const api = {
-    root, P, face, cfg: c,
+    root, P, face, cfg: c, hunch: 0,
     reset() {
       for (const k of ['armL', 'armR', 'legL', 'legR', 'neck', 'spine', 'hips']) P[k].rotation.set(0, 0, 0);
-      P.hips.position.set(0, 0.85, 0);
+      P.hips.position.set(0, HY, 0);
     },
-    // cycle de marche / course
     walk(phase, amp = 0.6, run = 0) {
       const a = amp * (1 + run * 0.6);
       P.legL.rotation.x = Math.sin(phase) * a; P.legR.rotation.x = -Math.sin(phase) * a;
       P.armL.rotation.x = -Math.sin(phase) * a * 0.9; P.armR.rotation.x = Math.sin(phase) * a * 0.9;
-      P.hips.position.y = 0.85 + Math.abs(Math.cos(phase)) * 0.06 * (1 + run * 1.5);
-      P.spine.rotation.x = run * 0.28 + (this.hunch ?? 0);
+      P.hips.position.y = HY + Math.abs(Math.cos(phase)) * 0.06 * (1 + run * 1.5);
+      P.spine.rotation.x = run * 0.28 + this.hunch;
       P.spine.rotation.y = Math.sin(phase) * 0.08;
     },
     idle(t, amt = 1) {
-      P.spine.rotation.x = (this.hunch ?? 0) + Math.sin(t * 2.2) * 0.015 * amt;
-      P.armL.rotation.z = 0.06 + Math.sin(t * 2.2) * 0.02 * amt; P.armR.rotation.z = -0.06 - Math.sin(t * 2.2) * 0.02 * amt;
-      P.hips.position.y = 0.85 + Math.sin(t * 2.2) * 0.01 * amt;
+      P.spine.rotation.x = this.hunch + Math.sin(t * 2.2) * 0.015 * amt;
+      P.armL.rotation.z = 0.05 + Math.sin(t * 2.2) * 0.02 * amt; P.armR.rotation.z = -0.05 - Math.sin(t * 2.2) * 0.02 * amt;
+      P.hips.position.y = HY + Math.sin(t * 2.2) * 0.01 * amt;
     },
-    hunch: 0,
   };
   return api;
 }
+
 
 // ---------------- NINO ----------------
 // age : 0 (19 ans) → 1 (80 ans)
@@ -200,7 +199,7 @@ export function makeNino(age = 0, o = {}) {
     n.age = a;
     const hair = a < 0.55 ? mix('#5a3a22', '#8c8478', a / 0.55) : mix('#8c8478', '#f1f1ee', (a - 0.55) / 0.35);
     n.P.hairM.color.set(hair);
-    n.P.shirtM.color.set(mix('#ffc928', '#efe0a6', a));
+    n.P.shirtM.color.set(mix('#ffc928', '#efe0a6', a)); n.P.sleeveM.color.set(mix('#ffc928', '#efe0a6', a));
     if (n.P.capM) n.P.capM.color.set(mix('#e63b2e', '#c98a80', a));
     n.P.glasses.visible = a >= 0.7;
     n.hunch = a > 0.75 ? (a - 0.75) * 1.4 : 0;
