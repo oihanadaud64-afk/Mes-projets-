@@ -121,3 +121,54 @@ const looks = [
 export function passerby(i) { return makeBlocky({ ...looks[i % looks.length], shoes: '#333' }); }
 
 export function stdLights() { }
+
+// ---------- Cabine d'ascenseur art déco ----------
+// Intérieur : x ∈ [-2,2], z ∈ [-3,0], portes en z=0 qui s'ouvrent vers +z
+import { Reflector } from 'three/addons/objects/Reflector.js';
+export function elevator(parent, o = {}) {
+  const g = new THREE.Group(); parent.add(g);
+  const gold = mat('#d4a23a', { metal: 0.9, rough: 0.28, smooth: true });
+  const wood = mat('#8a4f2a', { rough: 0.5, smooth: true });
+  const marble = mat('#f1ece2', { rough: 0.25, tile: 1 });
+  // sol damier
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) box(g, 1, 0.1, 1, (i + j) % 2 ? '#20232b' : '#f1ece2', -1.5 + i, -0.05, -2.5 + j, { smooth: true, rough: 0.2 });
+  box(g, 4.2, 0.1, 3.2, '#d4a23a', 0, 3.65, -1.5, { material: gold });
+  const ceil = box(g, 3, 0.05, 2, '#fff4d6', 0, 3.58, -1.5, { map: null, emissive: '#ffe2a8', ei: 1.0, cast: false });
+  const light = new THREE.PointLight('#ffe0b0', o.light ?? 9, 9, 1.6); light.position.set(0, 3.2, -1.4); g.add(light);
+  // murs : bois en bas, laiton en haut
+  for (const sx of [-1, 1]) {
+    box(g, 0.1, 1.2, 3, 0, sx * 2.05, 0.6, -1.5, { material: wood });
+    box(g, 0.1, 2.4, 3, 0, sx * 2.05, 2.4, -1.5, { material: gold });
+    box(g, 0.14, 0.08, 3, 0, sx * 2.0, 1.2, -1.5, { material: gold });
+    box(g, 0.1, 0.1, 2.8, 0, sx * 1.92, 1.0, -1.5, { material: gold }); // main courante
+  }
+  box(g, 4.2, 1.0, 0.1, 0, 0, 0.5, -3.05, { material: wood });
+  box(g, 4.2, 0.6, 0.1, 0, 0, 3.3, -3.05, { material: gold });
+  box(g, 4.2, 2.0, 0.1, 0, 0, 2.0, -3.1, { material: gold });
+  // miroir au fond
+  let mirror = null;
+  if (o.mirror !== false) {
+    mirror = new Reflector(new THREE.PlaneGeometry(3.4, 1.9), { textureWidth: 768, textureHeight: 430, color: 0xc8ccd2 });
+    mirror.position.set(0, 2.0, -2.99); g.add(mirror);
+    for (const [w, h, x, y] of [[3.6, 0.1, 0, 2.98], [3.6, 0.1, 0, 1.02], [0.1, 2.0, -1.75, 2.0], [0.1, 2.0, 1.75, 2.0]]) box(g, w, h, 0.08, 0, x, y, -2.97, { material: gold });
+  }
+  // façade + portes
+  box(g, 0.8, 3.7, 0.2, 0, -2.0, 1.85, 0.05, { material: gold }); box(g, 0.8, 3.7, 0.2, 0, 2.0, 1.85, 0.05, { material: gold });
+  box(g, 4.8, 0.5, 0.2, 0, 0, 3.6, 0.05, { material: gold });
+  const doorM = mat('#c99a3a', { metal: 0.85, rough: 0.35, smooth: true });
+  const doors = [-1, 1].map(s => { const d = new THREE.Group(); g.add(d); box(d, 1.6, 3.3, 0.08, 0, 0, 1.65, 0, { material: doorM }); for (let k = 0; k < 3; k++) box(d, 1.2, 0.05, 0.1, 0, 0, 0.8 + k * 0.9, 0, { material: gold }); d.userData.s = s; return d; });
+  // panneau de boutons
+  box(g, 0.35, 0.8, 0.06, '#2b2b2b', 1.6, 1.5, -0.08, { metal: 0.5, rough: 0.3 });
+  for (let i = 0; i < 6; i++) box(g, 0.08, 0.08, 0.04, '#ffe9a8', 1.55 + (i % 2) * 0.1, 1.25 + Math.floor(i / 2) * 0.2, -0.12, { map: null, emissive: '#ffcc66', ei: 1.2 });
+  // affichage d'étage (à l'intérieur, au-dessus des portes)
+  const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const dispM = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 1.4 });
+  const disp = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.34), dispM); disp.position.set(0, 3.35, -0.08); disp.rotation.y = Math.PI; g.add(disp);
+  box(g, 1.0, 0.42, 0.05, '#1a1a1a', 0, 3.35, -0.04, { map: null });
+  const setFloor = (txt, col = '#ffb347') => { x.fillStyle = '#120c06'; x.fillRect(0, 0, 256, 96); x.fillStyle = col; x.font = 'bold 78px Arial Black, Arial'; x.textAlign = 'center'; x.fillText(txt, 128, 78); tex.needsUpdate = true; };
+  setFloor(o.floor ?? '0');
+  const setDoors = (k) => doors.forEach(d => d.position.set(d.userData.s * (0.8 + k * 1.55), 0, 0.12));
+  setDoors(0);
+  return { g, doors, setDoors, setFloor, light, ceil, mirror };
+}

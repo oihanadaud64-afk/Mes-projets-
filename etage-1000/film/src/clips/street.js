@@ -65,7 +65,7 @@ export async function build() {
   // Scooter + Nino
   const sc = scooter(); scene.add(sc); sc.rotation.y = Math.PI;
   const nino = makeNino(0); sc.add(nino.root);
-  nino.root.position.set(-0.25, 0.32, 0); nino.root.rotation.y = Math.PI / 2;
+  nino.root.position.set(-0.25, 0.16, 0); nino.root.rotation.y = Math.PI / 2;
   const bag = makeBag(0.8); nino.P.spine.add(bag); bag.position.set(0, 0.55, -0.55);
   const tk = ticket('1000'); scene.add(tk);
 

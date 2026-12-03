@@ -12,8 +12,8 @@ export const CLIPS = {
   c9: { mod: 'space', t0: 0, dur: 5 },
   c10: { mod: 'stairs', t0: 0, dur: 5 },
   c11: { mod: 'door', t0: 0, dur: 5 },
-  c12: { mod: 'apartment', t0: 0, dur: 5 },
-  c13: { mod: 'apartment', t0: 5, dur: 5 },
+  c12: { mod: 'door', t0: 5, dur: 5 },
+  c13: { mod: 'apartment', t0: 0, dur: 5 },
   c14: { mod: 'street', t0: -3, dur: 3 },
   casting: { mod: 'casting', t0: 0, dur: 2 },
 };

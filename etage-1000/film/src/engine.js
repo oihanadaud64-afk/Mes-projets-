@@ -6,6 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export { THREE };
 export const W = 1080, H = 1920;
@@ -31,7 +32,10 @@ const GradeShader = {
     gl_FragColor=vec4(clamp(col,0.0,1.0),c.a);}`
 };
 
+let envTex = null;
 export function makeComposer(scene, camera, o = {}) {
+  if (!envTex) envTex = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  if (o.env !== false && !scene.environment) { scene.environment = envTex; scene.environmentIntensity = o.envIntensity ?? 0.45; }
   const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
   const comp = new EffectComposer(renderer, rt);
   comp.addPass(new RenderPass(scene, camera));
@@ -208,4 +212,15 @@ export function camFill(scene, camera, intensity = 0.9, color = '#fff4e8') {
   const l = new THREE.DirectionalLight(color, intensity); l.position.set(0.6, 0.8, 1); camera.add(l);
   const tg = new THREE.Object3D(); tg.position.set(0, 0, -5); camera.add(tg); l.target = tg;
   return l;
+}
+
+// Cadre la caméra sur une tête (dist devant le visage, décalages dx/dy, cible légèrement décalée)
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+export function frameHead(camera, head, o = {}) {
+  head.getWorldPosition(_v1); head.getWorldDirection(_v2);
+  _v3.set(0, 1, 0).cross(_v2).normalize(); // vecteur "côté"
+  camera.position.copy(_v1).addScaledVector(_v2, o.dist ?? 2).addScaledVector(_v3, o.side ?? 0).add(new THREE.Vector3(0, o.dy ?? 0, 0));
+  camera.lookAt(_v1.x, _v1.y + (o.ty ?? 0), _v1.z);
+  if (o.fov) { camera.fov = o.fov; camera.updateProjectionMatrix(); }
+  if (o.shake) { camera.position.x += Math.sin(o.t * 60) * o.shake; camera.position.y += Math.cos(o.t * 53) * o.shake; }
 }

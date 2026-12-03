@@ -70,7 +70,7 @@ export class Face {
       case 'flat': x.beginPath(); x.moveTo(116, mY + 4); x.lineTo(140, mY + 4); x.stroke(); break;
       case 'frown': x.beginPath(); x.moveTo(114, mY + 10); x.quadraticCurveTo(128, mY - 2, 142, mY + 10); x.stroke(); break;
       case 'o': x.fillStyle = ink; R2(x, 128, mY + 6, 8 + mo * 3, 9 + mo * 6); x.fillStyle = '#3a0d0a'; R2(x, 128, mY + 6, 5 + mo * 3, 6 + mo * 6); break;
-      case 'scream': dMouth(22, 18); break;
+      case 'scream': { x.fillStyle = ink; R2(x, 128, mY + 14, 19, 25); x.fillStyle = '#3a0d0a'; R2(x, 128, mY + 14, 15.5, 21.5); x.fillStyle = '#ffffff'; x.fillRect(116, mY - 6, 24, 6); x.fillStyle = '#e2585a'; R2(x, 128, mY + 28, 10, 6); } break;
       case 'wavy': x.beginPath(); x.moveTo(110, mY + 4); for (let i = 1; i <= 6; i++) x.lineTo(110 + i * 6, mY + 4 + (i % 2 ? -4 : 4)); x.stroke(); break;
       default: x.beginPath(); x.moveTo(112, mY); x.quadraticCurveTo(128, mY + 12, 144, mY); x.stroke();
     }
@@ -132,12 +132,17 @@ export function makeBlocky(cfg = {}) {
     if (c.hairStyle === 'bun') P.hairParts.push(rbox(head, 0.28, 0.24, 0.28, hairM, 0, HS / 2 + 0.12, -0.12, 0.08));
     if (c.hairStyle === 'fringe') P.hairParts.push(rbox(head, HS + 0.04, 0.1, 0.08, hairM, 0, HS / 2 - 0.06, HS / 2 - 0.01, 0.03));
   }
-  if (c.cap) {
+  if (c.cap) { // casquette de baseball portée à l'envers : calotte bombée + visière derrière
     P.capM = plastic(c.cap, { rough: 0.5 });
+    const band = plastic('#ffffff', { rough: 0.5 });
     P.cap = new THREE.Group(); head.add(P.cap);
-    rbox(P.cap, HS + 0.06, 0.2, HS + 0.06, P.capM, 0, HS / 2 + 0.05, 0, 0.07);
-    rbox(P.cap, 0.5, 0.05, 0.3, P.capM, 0, HS / 2 - 0.02, c.capBack ? -HS / 2 - 0.13 : HS / 2 + 0.13, 0.02);
-    rbox(P.cap, 0.12, 0.06, 0.12, P.capM, 0, HS / 2 + 0.17, 0, 0.03);
+    rbox(P.cap, HS + 0.03, 0.1, HS + 0.03, P.capM, 0, HS / 2 - 0.01, 0, 0.045);
+    rbox(P.cap, HS - 0.06, 0.09, HS - 0.06, P.capM, 0, HS / 2 + 0.07, -0.005, 0.045);
+    rbox(P.cap, HS - 0.2, 0.05, HS - 0.2, P.capM, 0, HS / 2 + 0.12, -0.01, 0.025);
+    rbox(P.cap, 0.08, 0.04, 0.08, band, 0, HS / 2 + 0.155, -0.01, 0.015);
+    const vis = rbox(P.cap, 0.46, 0.035, 0.3, P.capM, 0, HS / 2 - 0.04, c.capBack ? -HS / 2 - 0.12 : HS / 2 + 0.12, 0.015);
+    vis.rotation.x = c.capBack ? -0.12 : 0.12;
+    if (c.capBack) { rbox(P.cap, 0.2, 0.07, 0.02, '#f0e0d0', 0, HS / 2 + 0.0, HS / 2 + 0.012, 0.01); } // ouverture de réglage à l'avant
   }
   if (c.hat === 'chef') { const w = plastic('#fbfaf6', { rough: 0.8 }); rbox(head, HS + 0.08, 0.16, HS + 0.08, w, 0, HS / 2 + 0.06, 0, 0.06); for (const [a, b] of [[-0.15, -0.1], [0.15, -0.1], [0, 0.12], [-0.12, 0.13], [0.12, 0.13]]) rbox(head, 0.36, 0.42, 0.36, w, a, HS / 2 + 0.33, b, 0.16); }
   if (c.hat === 'beanie') rbox(head, HS + 0.06, 0.26, HS + 0.06, c.hatColor ?? '#c0392b', 0, HS / 2 + 0.02, 0, 0.1);
@@ -264,7 +269,7 @@ export function makeBip() {
   }
   // petit propulseur
   box(root, 0.3, 0.1, 0.3, '#555', 0, -0.02, 0, { metal: 0.6, rough: 0.4 });
-  const flame = box(root, 0.18, 0.18, 0.18, '#7fdcff', 0, -0.14, 0, { map: null, emissive: '#5fd0ff', ei: 2.5, cast: false });
+  const flame = box(root, 0.18, 0.18, 0.18, '#7fdcff', 0, -0.14, 0, { map: null, emissive: '#5fd0ff', ei: 1.1, cast: false });
   let mode = 'happy';
   const draw = (m, t = 0) => {
     x.fillStyle = m === 'off' ? '#050608' : '#0b1a2a'; x.fillRect(0, 0, 128, 128);
@@ -381,3 +386,22 @@ export function talk(t, windows) {
   return 0;
 }
 export function blinkAt(t, period = 3.1, off = 0) { const p = ((t + off) % period + period) % period; return p < 0.12 ? Math.sin(p / 0.12 * Math.PI) : 0; }
+
+// Le client : Nino à 80 ans, gilet beige ouvert et pantoufles
+export function makeClient() {
+  const c = makeNino(1, { shoes: '#8a5a9a' });
+  c.P.sleeveM = plastic('#d8c8a8', { rough: 0.8 });
+  c.P.spine.traverse(o => { if (o.isMesh && o.parent !== c.P.spine && o.material === c.P.shirtM && o.parent.parent === c.P.spine) o.material = c.P.sleeveM; });
+  for (const s of [-1, 1]) rbox(c.P.spine, 0.26, 0.98, 0.47, c.P.sleeveM, s * 0.33, 0.5, 0, 0.05);
+  rbox(c.P.spine, 0.9, 0.14, 0.47, c.P.sleeveM, 0, 0.07, 0, 0.05);
+  return c;
+}
+// Part de pizza
+export function makeSlice() {
+  const g = new THREE.Group();
+  const crust = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.06, 6, 1, false, 0, Math.PI / 4), plastic('#e0a458', { rough: 0.7 })); g.add(crust);
+  const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.07, 6, 1, false, 0.04, Math.PI / 4 - 0.08), plastic('#ffd35a', { rough: 0.5, emissive: '#ff9a3c', ei: 0.15 })); ch.position.y = 0.01; g.add(ch);
+  rbox(g, 0.09, 0.03, 0.09, '#c0392b', 0.12, 0.05, 0.25, 0.01); rbox(g, 0.08, 0.03, 0.08, '#c0392b', 0.22, 0.05, 0.12, 0.01);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
