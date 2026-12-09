@@ -16,7 +16,7 @@ spec = importlib.util.spec_from_file_location('plans', f'{EP}/plans.py')
 plans = importlib.util.module_from_spec(spec); spec.loader.exec_module(plans)
 tm = json.load(open(f'{EP}/timings.json'))
 words = tm['mots']
-DUR = plans.DUREE
+DUR = round(max(tm['duree'] + 1.5, 10), 2) if 'voix' in tm else plans.DUREE
 WT0 = [w['debut'] for w in words]
 _cum = [0]
 for _s in json.load(open(f'{EP}/phrases.json')):
