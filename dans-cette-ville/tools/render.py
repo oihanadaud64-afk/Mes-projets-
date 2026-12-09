@@ -17,7 +17,23 @@ plans = importlib.util.module_from_spec(spec); spec.loader.exec_module(plans)
 tm = json.load(open(f'{EP}/timings.json'))
 words = tm['mots']
 DUR = plans.DUREE
-WT = [w['debut'] for w in words]
+WT0 = [w['debut'] for w in words]
+_cum = [0]
+for _s in json.load(open(f'{EP}/phrases.json')):
+    _cum.append(_cum[-1] + len(_s))
+
+
+def R(ref):
+    """Référence de mot : index global, ou (phrase, mot dans la phrase)."""
+    return _cum[ref[0]] + ref[1] if isinstance(ref, tuple) else ref
+
+
+class _WT:
+    def __getitem__(self, ref):
+        return WT0[R(ref)]
+
+
+WT = _WT()
 
 # --- plans : début = horaire du mot indiqué
 shots = []
@@ -79,6 +95,8 @@ def frame(t, cache={}):
             if callable(txt):
                 txt = txt(t - WT[w])
             lib.counter(img, txt, x, y, sc, *(opt or []))
+        elif kind == 'dessin' and sc > 0.01:
+            txt(img, x, y, sc)
     w = word_at(t)
     if w:
         lib.subtitle(img, w['mot'].upper().rstrip('.,') if w['mot'] not in ('Dessous ?',) else 'DESSOUS ?', lib.pop(t, w['debut']))
@@ -107,7 +125,7 @@ final = os.path.join(out_dir, f'{name}.mp4')
 m = subprocess.run(['ffmpeg', '-hide_banner', '-i', f'{EP}/mix_brut.wav', '-af', 'ebur128', '-f', 'null', '-'],
                    capture_output=True, text=True).stderr
 I = float(m[m.rindex('I:'):].split()[1])
-ln = f'volume={-13.0 - I:.2f}dB,alimiter=limit=0.78:attack=2:release=60:level=false'
+ln = f'volume={-12.6 - I:.2f}dB,alimiter=limit=0.7:attack=2:release=60:level=false'
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', f'{EP}/mix_brut.wav',
                 '-af', ln,'-ar', '44100', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                 '-shortest', '-movflags', '+faststart', final], check=True)

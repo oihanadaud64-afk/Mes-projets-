@@ -226,6 +226,10 @@ def face(d, x, y, w, h, e):
         r = mw * (0.22 if mouth == 'o' else 0.36)
         d.ellipse([mx - r, my - r * 1.2, mx + r, my + r * 1.2], fill=blk)
         d.ellipse([mx - r * 0.6, my + r * 0.2, mx + r * 0.6, my + r * 1.0], fill=red)
+    elif mouth == 'yawn':
+        d.ellipse([mx - mw * 0.42, my - mw * 0.75, mx + mw * 0.42, my + mw * 0.7], fill=blk)
+        d.ellipse([mx - mw * 0.28, my + mw * 0.05, mx + mw * 0.28, my + mw * 0.6], fill=red)
+        d.rounded_rectangle([mx - mw * 0.25, my - mw * 0.72, mx + mw * 0.25, my - mw * 0.55], int(mw * 0.05), fill=(255, 255, 255))
     elif mouth == 'frown':
         d.arc([mx - mw / 2, my, mx + mw / 2, my + mw * 0.6], 200, 340, fill=blk, width=lw)
     else:
@@ -281,6 +285,8 @@ def person(img, cx, feet, u, shirt=(60, 140, 230), pants=(50, 60, 90), skin=SKIN
     if 'robe' in extras:  # robe de juge
         d.polygon([(cx - tw / 2, ty), (cx - u * 0.08, ty), (cx - tw / 2, ty + th)], fill=(255, 255, 255))
         d.rounded_rectangle([cx - u * 0.12, ty + u * 0.02, cx + u * 0.12, ty + u * 0.35], 6, fill=(255, 255, 255))
+    if 'apron' in extras:
+        d.rounded_rectangle([cx - tw * 0.38, ty + th * 0.2, cx + tw * 0.38, ty + th + u * 0.5], int(u * 0.08), fill=(250, 250, 250))
     if 'tie' in extras:
         d.polygon([(cx - u * 0.1, ty), (cx + u * 0.1, ty), (cx + u * 0.06, ty + th * 0.7), (cx, ty + th * 0.8),
                    (cx - u * 0.06, ty + th * 0.7)], fill=(200, 30, 50))
@@ -321,12 +327,25 @@ def person(img, cx, feet, u, shirt=(60, 140, 230), pants=(50, 60, 90), skin=SKIN
             gx = cx + s * hw * 0.2
             d.ellipse([gx - u * 0.15, hy + hh * 0.3, gx + u * 0.15, hy + hh * 0.56], outline=(30, 30, 30), width=max(3, int(u * 0.04)))
     face(d, hx, hy, hw, hh, expr)
+    if 'shades' in extras:
+        d.rounded_rectangle([hx + hw * 0.1, hy + hh * 0.3, hx + hw * 0.47, hy + hh * 0.52], int(u * 0.06), fill=(15, 15, 20))
+        d.rounded_rectangle([hx + hw * 0.53, hy + hh * 0.3, hx + hw * 0.9, hy + hh * 0.52], int(u * 0.06), fill=(15, 15, 20))
+        d.rectangle([hx + hw * 0.45, hy + hh * 0.34, hx + hw * 0.55, hy + hh * 0.38], fill=(15, 15, 20))
+        d.line([hx + hw * 0.16, hy + hh * 0.34, hx + hw * 0.26, hy + hh * 0.34], fill=(255, 255, 255), width=max(3, int(u * 0.03)))
     if 'moustache' in extras:
         d.rounded_rectangle([cx - u * 0.3, hy + hh * 0.6, cx + u * 0.3, hy + hh * 0.68], int(u * 0.05), fill=hair)
     if hat == 'police':
         box(d, hx - u * 0.06, hy - u * 0.28, hw + u * 0.12, u * 0.32, dep, (30, 45, 110), radius=int(u * 0.08), side=side)
         d.rounded_rectangle([hx - u * 0.1, hy + u * 0.0, hx + hw + u * 0.15, hy + u * 0.1], int(u * 0.04), fill=(20, 25, 50))
         star(d, cx, hy - u * 0.12, u * 0.1, (255, 210, 60))
+    elif hat == 'guard':
+        box(d, hx - u * 0.06, hy - u * 0.22, hw + u * 0.12, u * 0.3, dep, (40, 70, 50), radius=int(u * 0.08), side=side)
+        d.rounded_rectangle([hx + hw * 0.1, hy + u * 0.02, hx + hw + u * 0.25, hy + u * 0.12], int(u * 0.04), fill=(25, 45, 30))
+    elif hat == 'chef':
+        box(d, hx + hw * 0.08, hy - u * 0.55, hw * 0.84, u * 0.6, dep, (250, 250, 250), radius=int(u * 0.2), side=side)
+    elif hat == 'party':
+        d.polygon([(cx - u * 0.3, hy + u * 0.02), (cx + u * 0.3, hy + u * 0.02), (cx, hy - u * 0.7)], fill=(240, 80, 160))
+        d.ellipse([cx - u * 0.1, hy - u * 0.8, cx + u * 0.1, hy - u * 0.6], fill=(255, 220, 60))
     elif hat == 'judge':
         box(d, hx - u * 0.1, hy - u * 0.18, hw + u * 0.2, u * 0.4, dep, (245, 245, 240), radius=int(u * 0.18), side=side)
     return (hx, hy, hw, hh)
@@ -493,3 +512,120 @@ def subtitle(img, word, scale):
         size -= 5
     f = font(int(size * scale))
     outlined_text(d, (W / 2, 1170), word, f, sw=max(4, int(13 * scale)), shadow_off=max(2, int(8 * scale)))
+
+
+# ---------------------------------------------------------------- épisode 2 : accessoires
+def lemon(d, x, y, s):
+    d.ellipse([x - s, y - s * 0.72, x + s, y + s * 0.72], fill=(255, 225, 40), outline=(190, 150, 0), width=max(3, int(s * 0.06)))
+    d.ellipse([x - s * 1.15, y - s * 0.15, x - s * 0.8, y + s * 0.15], fill=(255, 225, 40))
+    d.ellipse([x + s * 0.8, y - s * 0.15, x + s * 1.15, y + s * 0.15], fill=(255, 225, 40))
+    d.ellipse([x - s * 0.5, y - s * 0.45, x - s * 0.1, y - s * 0.2], fill=(255, 250, 190))
+    d.polygon([(x + s * 0.2, y - s * 0.7), (x + s * 0.7, y - s * 1.05), (x + s * 0.45, y - s * 0.62)], fill=(80, 170, 60))
+
+
+def cake(d, x, y, s):
+    box(d, x - s, y - s * 0.6, s * 2, s * 0.6, s * 0.6, (240, 170, 200), radius=int(s * 0.1))
+    box(d, x - s * 0.7, y - s * 1.05, s * 1.4, s * 0.45, s * 0.45, (250, 240, 230), radius=int(s * 0.1))
+    for k in range(5):
+        cx = x - s * 0.5 + k * s * 0.25
+        d.rectangle([cx - s * 0.03, y - s * 1.35, cx + s * 0.03, y - s * 1.05], fill=(120, 180, 255))
+        d.ellipse([cx - s * 0.06, y - s * 1.5, cx + s * 0.06, y - s * 1.33], fill=(255, 190, 40))
+
+
+def bed(img, x, y, w, col=(110, 160, 230), sleeper=None):
+    """Lit vu de face ; sleeper = fonction(d, x_oreiller, y_oreiller, taille) qui dessine la tête."""
+    d = ImageDraw.Draw(img)
+    box(d, x, y - w * 0.12, w, w * 0.22, w * 0.25, (150, 100, 60), radius=10)
+    box(d, x, y - w * 0.45, w * 0.1, w * 0.45, w * 0.1, (130, 85, 50), radius=8)
+    box(d, x + w * 0.2, y - w * 0.22, w * 0.25, w * 0.1, w * 0.12, (250, 250, 250), radius=14)
+    if sleeper:
+        sleeper(d, x + w * 0.32, y - w * 0.3, w * 0.22)
+    box(d, x + w * 0.38, y - w * 0.2, w * 0.6, w * 0.12, w * 0.25, col, radius=14)
+
+
+def crowd(img, y, rows=3, mood=None, start_scale=1.0, seed=1, heads_turn=False):
+    """Foule simplifiée : têtes-blocs vues de dos (ou de face si heads_turn)."""
+    import random
+    r = random.Random(seed)
+    d = ImageDraw.Draw(img)
+    cols = [(240, 120, 110), (120, 190, 230), (250, 205, 90), (140, 205, 140), (200, 150, 230), (245, 160, 80), (90, 90, 120)]
+    hairs = [(70, 45, 25), (30, 25, 25), (200, 160, 90), (150, 80, 40), (220, 220, 225)]
+    for row in range(rows):
+        sc = start_scale * (0.55 + 0.25 * row)
+        yy = y + row * 160 * sc
+        x = -60 + r.randint(0, 60)
+        while x < RW + 60:
+            u = 120 * sc
+            col = cols[r.randrange(len(cols))]
+            if mood and mood.get('night'):
+                col = shade(col, 0.5)
+            box(d, x - u * 0.65, yy, u * 1.3, u * 1.4, u * 0.3, col, radius=int(u * 0.15))
+            box(d, x - u * 0.55, yy - u * 1.1, u * 1.1, u * 1.0, u * 0.3, SKIN if not (mood and mood.get('night')) else shade(SKIN, 0.6), radius=int(u * 0.2))
+            hc = hairs[r.randrange(len(hairs))]
+            if heads_turn:
+                box(d, x - u * 0.57, yy - u * 1.2, u * 1.14, u * 0.3, u * 0.3, hc, radius=int(u * 0.1))
+                face(d, x - u * 0.55, yy - u * 1.1, u * 1.1, u * 1.0, dict(eyes='wide', mouth='o'))
+            else:
+                box(d, x - u * 0.57, yy - u * 1.2, u * 1.14, u * 0.75, u * 0.3, hc, radius=int(u * 0.15))
+            x += u * 1.55 + r.randint(0, 30)
+
+
+def stage(img, x, y, w, mood=GOLD):
+    """Estrade + pupitre + micro + 2 haut-parleurs + drapeaux."""
+    d = ImageDraw.Draw(img)
+    box(d, x, y, w, 120, 80, (170, 40, 50), radius=8)
+    for k in range(6):
+        d.polygon([(x + k * w / 6, y), (x + (k + 0.5) * w / 6, y + 60), (x + (k + 1) * w / 6, y)], fill=(250, 250, 250))
+    for sx in (x + 20, x + w - 170):
+        box(d, sx, y - 420, 150, 260, 60, (40, 40, 45), radius=12)
+        for k in range(2):
+            d.ellipse([sx + 30, y - 400 + k * 125, sx + 120, y - 310 + k * 125], fill=(80, 80, 90), outline=(20, 20, 20), width=6)
+        box(d, sx + 65, y - 160, 20, 160, 10, (60, 60, 65), radius=4)
+
+
+def podium(d, cx, y, s):
+    box(d, cx - s * 0.5, y - s * 0.9, s, s * 0.9, s * 0.4, (120, 80, 50), radius=int(s * 0.05))
+    star(d, cx, y - s * 0.5, s * 0.16, (240, 200, 90))
+    d.line([cx + s * 0.1, y - s * 0.9, cx + s * 0.05, y - s * 1.3], fill=(40, 40, 45), width=max(6, int(s * 0.03)))
+    d.ellipse([cx - s * 0.03, y - s * 1.42, cx + s * 0.13, y - s * 1.24], fill=(30, 30, 35))
+
+
+def blackboard(d, x, y, w, h, lines):
+    box(d, x, y, w, h, 30, (40, 80, 60), radius=8)
+    d.rectangle([x, y + h, x + w, y + h + 20], fill=(150, 100, 60))
+    f = font(int(h * 0.13), black=False)
+    for i, t in enumerate(lines):
+        d.text((x + 40, y + 40 + i * h * 0.2), t, font=f, fill=(240, 240, 235))
+
+
+def dog(img, cx, feet, u, col=(200, 140, 80), expr=None, cuffs=False):
+    d = ImageDraw.Draw(img)
+    shadow(img, cx, feet, u * 2.4)
+    for k in (-0.9, -0.5, 0.5, 0.9):
+        box(d, cx + k * u - u * 0.15, feet - u * 0.6, u * 0.3, u * 0.6, u * 0.2, shade(col, 0.9), radius=int(u * 0.08))
+    box(d, cx - u * 1.1, feet - u * 1.25, u * 2.2, u * 0.75, u * 0.5, col, radius=int(u * 0.2))
+    box(d, cx + u * 1.0, feet - u * 1.15, u * 0.35, u * 0.18, u * 0.2, col, radius=int(u * 0.08))
+    hx, hy = cx - u * 1.6, feet - u * 2.1
+    box(d, hx, hy, u * 1.1, u * 1.0, u * 0.45, col, radius=int(u * 0.25))
+    box(d, hx - u * 0.05, hy - u * 0.05, u * 0.3, u * 0.55, u * 0.15, shade(col, 0.7), radius=int(u * 0.1))
+    box(d, hx + u * 0.85, hy - u * 0.05, u * 0.3, u * 0.55, u * 0.15, shade(col, 0.7), radius=int(u * 0.1))
+    face(d, hx, hy, u * 1.1, u * 1.0, expr or dict(eyes='open', mouth='smile'))
+    d.ellipse([hx + u * 0.45, hy + u * 0.52, hx + u * 0.65, hy + u * 0.66], fill=(30, 20, 20))
+
+
+def niche(d, x, base, w, closed=True):
+    box(d, x, base - w * 0.7, w, w * 0.7, w * 0.4, (200, 70, 60), radius=10)
+    d.polygon([(x - 20, base - w * 0.7), (x + w / 2, base - w * 1.1), (x + w + 20, base - w * 0.7)], fill=(120, 60, 40))
+    d.rounded_rectangle([x + w * 0.3, base - w * 0.45, x + w * 0.7, base], int(w * 0.1), fill=(40, 25, 25))
+    if closed:
+        for k in range(4):
+            bx = x + w * (0.33 + k * 0.11)
+            d.rectangle([bx, base - w * 0.45, bx + w * 0.04, base], fill=(150, 155, 170))
+        d.rounded_rectangle([x + w * 0.42, base - w * 0.25, x + w * 0.58, base - w * 0.12], 6, fill=(230, 190, 40))
+
+
+def baby(d, x, y, s):
+    d.rounded_rectangle([x - s, y - s * 0.9, x + s, y + s * 0.9], int(s * 0.35), fill=SKIN)
+    face(d, x - s, y - s * 0.9, s * 2, s * 1.8, dict(eyes='closed', brows='worried', mouth='bigo'))
+    for k in (-1, 1):
+        d.polygon([(x + k * s * 0.45, y - s * 0.05), (x + k * s * 0.55, y + s * 0.4), (x + k * s * 0.35, y + s * 0.4)], fill=(120, 190, 255))
