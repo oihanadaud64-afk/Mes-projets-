@@ -16,7 +16,7 @@ spec = importlib.util.spec_from_file_location('plans', f'{EP}/plans.py')
 plans = importlib.util.module_from_spec(spec); spec.loader.exec_module(plans)
 tm = json.load(open(f'{EP}/timings.json'))
 words = tm['mots']
-DUR = round(max(tm['duree'] + 1.5, 10), 2) if 'voix' in tm else plans.DUREE
+DUR = round(tm['duree'] + 1.8, 2)   # la vidéo suit la longueur de la voix
 WT0 = [w['debut'] for w in words]
 _cum = [0]
 for _s in json.load(open(f'{EP}/phrases.json')):
@@ -125,7 +125,7 @@ final = os.path.join(out_dir, f'{name}.mp4')
 m = subprocess.run(['ffmpeg', '-hide_banner', '-i', f'{EP}/mix_brut.wav', '-af', 'ebur128', '-f', 'null', '-'],
                    capture_output=True, text=True).stderr
 I = float(m[m.rindex('I:'):].split()[1])
-ln = f'volume={-12.6 - I:.2f}dB,alimiter=limit=0.7:attack=2:release=60:level=false'
+ln = f'volume={-13.4 - I:.2f}dB,alimiter=limit=0.7:attack=2:release=60:level=false'
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', f'{EP}/mix_brut.wav',
                 '-af', ln,'-ar', '44100', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                 '-shortest', '-movflags', '+faststart', final], check=True)

@@ -1,6 +1,6 @@
 # Dans cette ville… — Partie 1 : « Le rose est interdit »
 
-Format : 30 s · 1080 × 1920 · 30 i/s · H.264 + AAC · −14 LUFS · 96 mots · 20 plans (1 coupe toutes les 1,5 s)
+Format : 28,5 s · 1080 × 1920 · 30 i/s · H.264 + AAC · −14 LUFS · 96 mots · 20 plans (1 coupe toutes les 1,4 s)
 Fichier : `sortie/01-le-rose.mp4`
 
 ## Gabarit

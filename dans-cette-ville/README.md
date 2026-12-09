@@ -11,8 +11,9 @@ décors et personnages en blocs dessinés en faux 3D, sous-titres mot à mot, mi
 
 ## Refaire un épisode
 ```bash
-# voix : modèle Piper fr_FR « tom-medium » (vits-piper-fr_FR-tom-medium, release « tts-models » de k2-fsa/sherpa-onnx)
-python3 tools/tts.py /chemin/fr_FR-tom-medium.onnx episodes/01-le-rose
+# voix de la série : Piper fr_FR « upmc-medium », locuteur Pierre (vits-piper-fr_FR-upmc-medium,
+# release « tts-models » de k2-fsa/sherpa-onnx). Lecture par paragraphes pour une diction continue.
+python3 tools/tts.py /chemin/fr_FR-upmc-medium.onnx episodes/01-le-rose --sid 1 --traitement
 python3 tools/render.py episodes/01-le-rose --preview   # une image par plan
 python3 tools/render.py episodes/01-le-rose             # -> sortie/01-le-rose.mp4
 ```

@@ -1,557 +1,557 @@
 {
- "duree": 28.533,
+ "duree": 26.7,
  "mots": [
   {
    "mot": "Dans",
    "debut": 0.35,
-   "fin": 0.511
+   "fin": 0.53
   },
   {
    "mot": "cette",
-   "debut": 0.511,
-   "fin": 0.705
+   "debut": 0.52,
+   "fin": 0.69
   },
   {
    "mot": "ville,",
-   "debut": 0.705,
-   "fin": 0.931
+   "debut": 0.68,
+   "fin": 0.87
   },
   {
    "mot": "porter",
-   "debut": 0.931,
-   "fin": 1.286
+   "debut": 0.86,
+   "fin": 1.17
   },
   {
    "mot": "du",
-   "debut": 1.286,
-   "fin": 1.447
+   "debut": 1.16,
+   "fin": 1.33
   },
   {
    "mot": "rose",
-   "debut": 1.447,
-   "fin": 1.673
+   "debut": 1.32,
+   "fin": 1.52
   },
   {
    "mot": "est",
-   "debut": 1.673,
-   "fin": 1.834
+   "debut": 1.51,
+   "fin": 1.65
   },
   {
    "mot": "interdit.",
-   "debut": 1.834,
-   "fin": 2.286
+   "debut": 1.64,
+   "fin": 2.02
   },
   {
    "mot": "Mardi,",
-   "debut": 2.306,
-   "fin": 2.724
+   "debut": 2.07,
+   "fin": 2.41
   },
   {
    "mot": "une",
-   "debut": 2.724,
-   "fin": 2.914
+   "debut": 2.4,
+   "fin": 2.74
   },
   {
    "mot": "mamie",
-   "debut": 2.914,
-   "fin": 3.293
+   "debut": 2.73,
+   "fin": 3.02
   },
   {
    "mot": "portait",
-   "debut": 3.293,
-   "fin": 3.711
+   "debut": 3.01,
+   "fin": 3.37
   },
   {
    "mot": "des",
-   "debut": 3.711,
-   "fin": 3.901
+   "debut": 3.36,
+   "fin": 3.5
   },
   {
    "mot": "chaussettes",
-   "debut": 3.901,
-   "fin": 4.318
+   "debut": 3.49,
+   "fin": 3.8
   },
   {
    "mot": "roses.",
-   "debut": 4.318,
-   "fin": 4.584
+   "debut": 3.79,
+   "fin": 3.99
   },
   {
    "mot": "Menottes.",
-   "debut": 4.604,
-   "fin": 5.044
+   "debut": 4.04,
+   "fin": 4.53
   },
   {
    "mot": "Prison.",
-   "debut": 5.044,
-   "fin": 5.485
+   "debut": 4.52,
+   "fin": 4.82
   },
   {
    "mot": "Elle",
-   "debut": 5.485,
-   "fin": 5.685
+   "debut": 4.81,
+   "fin": 5.23
   },
   {
    "mot": "avait",
-   "debut": 5.685,
-   "fin": 6.045
+   "debut": 5.22,
+   "fin": 5.46
   },
   {
    "mot": "quatre-vingt-douze",
-   "debut": 6.045,
-   "fin": 6.846
+   "debut": 5.45,
+   "fin": 5.98
   },
   {
    "mot": "ans.",
-   "debut": 6.846,
-   "fin": 7.046
+   "debut": 5.97,
+   "fin": 6.11
   },
   {
    "mot": "Moi,",
-   "debut": 7.066,
-   "fin": 7.412
+   "debut": 6.16,
+   "fin": 6.42
   },
   {
    "mot": "c'est",
-   "debut": 7.412,
-   "fin": 7.659
+   "debut": 6.41,
+   "fin": 6.8
   },
   {
    "mot": "Léo,",
-   "debut": 7.659,
-   "fin": 8.104
+   "debut": 6.79,
+   "fin": 7.08
   },
   {
    "mot": "dix",
-   "debut": 8.104,
-   "fin": 8.401
+   "debut": 7.07,
+   "fin": 7.48
   },
   {
    "mot": "ans.",
-   "debut": 8.401,
-   "fin": 8.648
+   "debut": 7.47,
+   "fin": 7.63
   },
   {
    "mot": "Hier,",
-   "debut": 8.668,
-   "fin": 8.925
+   "debut": 7.8,
+   "fin": 8.06
   },
   {
    "mot": "ma",
-   "debut": 8.925,
-   "fin": 9.109
+   "debut": 8.05,
+   "fin": 8.41
   },
   {
    "mot": "mère",
-   "debut": 9.109,
-   "fin": 9.366
+   "debut": 8.4,
+   "fin": 8.62
   },
   {
    "mot": "a",
-   "debut": 9.366,
-   "fin": 9.513
+   "debut": 8.61,
+   "fin": 8.74
   },
   {
    "mot": "lavé",
-   "debut": 9.513,
-   "fin": 9.88
+   "debut": 8.73,
+   "fin": 9.05
   },
   {
    "mot": "mon",
-   "debut": 9.88,
-   "fin": 10.063
+   "debut": 9.04,
+   "fin": 9.2
   },
   {
    "mot": "t-shirt",
-   "debut": 10.063,
-   "fin": 10.504
+   "debut": 9.19,
+   "fin": 9.55
   },
   {
    "mot": "avec",
-   "debut": 10.504,
-   "fin": 10.871
+   "debut": 9.54,
+   "fin": 10.05
   },
   {
    "mot": "ses",
-   "debut": 10.871,
-   "fin": 11.055
+   "debut": 10.04,
+   "fin": 10.2
   },
   {
    "mot": "chaussettes",
-   "debut": 11.055,
-   "fin": 11.459
+   "debut": 10.19,
+   "fin": 10.53
   },
   {
    "mot": "rouges.",
-   "debut": 11.459,
-   "fin": 11.716
+   "debut": 10.52,
+   "fin": 10.73
   },
   {
    "mot": "Ce",
-   "debut": 11.736,
-   "fin": 11.93
+   "debut": 10.78,
+   "fin": 10.97
   },
   {
    "mot": "matin,",
-   "debut": 11.93,
-   "fin": 12.317
+   "debut": 10.96,
+   "fin": 11.26
   },
   {
    "mot": "il",
-   "debut": 12.317,
-   "fin": 12.511
+   "debut": 11.25,
+   "fin": 11.6
   },
   {
    "mot": "est",
-   "debut": 12.511,
-   "fin": 12.666
+   "debut": 11.59,
+   "fin": 11.71
   },
   {
    "mot": "sorti",
-   "debut": 12.666,
-   "fin": 13.092
+   "debut": 11.7,
+   "fin": 12.07
   },
   {
    "mot": "tout",
-   "debut": 13.092,
-   "fin": 13.286
+   "debut": 12.06,
+   "fin": 12.21
   },
   {
    "mot": "rose.",
-   "debut": 13.286,
-   "fin": 13.557
+   "debut": 12.2,
+   "fin": 12.41
   },
   {
    "mot": "Douze",
-   "debut": 13.577,
-   "fin": 13.844
+   "debut": 12.62,
+   "fin": 12.85
   },
   {
    "mot": "secondes",
-   "debut": 13.844,
-   "fin": 14.263
+   "debut": 12.84,
+   "fin": 13.15
   },
   {
    "mot": "dehors.",
-   "debut": 14.263,
-   "fin": 14.645
+   "debut": 13.14,
+   "fin": 13.42
   },
   {
    "mot": "Trois",
-   "debut": 14.645,
-   "fin": 14.95
+   "debut": 13.41,
+   "fin": 13.85
   },
   {
    "mot": "policiers",
-   "debut": 14.95,
-   "fin": 15.522
+   "debut": 13.84,
+   "fin": 14.28
   },
   {
    "mot": "me",
-   "debut": 15.522,
-   "fin": 15.712
+   "debut": 14.27,
+   "fin": 14.43
   },
   {
    "mot": "plaquent.",
-   "debut": 15.712,
-   "fin": 16.017
+   "debut": 14.42,
+   "fin": 14.65
   },
   {
    "mot": "Au",
-   "debut": 16.037,
-   "fin": 16.18
+   "debut": 14.85,
+   "fin": 14.99
   },
   {
    "mot": "tribunal,",
-   "debut": 16.18,
-   "fin": 16.75
+   "debut": 14.98,
+   "fin": 15.46
   },
   {
    "mot": "le",
-   "debut": 16.75,
-   "fin": 16.928
+   "debut": 15.45,
+   "fin": 15.84
   },
   {
    "mot": "juge",
-   "debut": 16.928,
-   "fin": 17.177
+   "debut": 15.83,
+   "fin": 16.04
   },
   {
    "mot": "réclame",
-   "debut": 17.177,
-   "fin": 17.605
+   "debut": 16.03,
+   "fin": 16.39
   },
   {
    "mot": "dix",
-   "debut": 17.605,
-   "fin": 17.818
+   "debut": 16.38,
+   "fin": 16.57
   },
   {
    "mot": "ans",
-   "debut": 17.818,
-   "fin": 17.997
+   "debut": 16.56,
+   "fin": 16.72
   },
   {
    "mot": "de",
-   "debut": 17.997,
-   "fin": 18.175
+   "debut": 16.71,
+   "fin": 16.86
   },
   {
    "mot": "prison.",
-   "debut": 18.175,
-   "fin": 18.566
+   "debut": 16.85,
+   "fin": 17.21
   },
   {
    "mot": "Soudain,",
-   "debut": 18.586,
-   "fin": 18.922
+   "debut": 17.34,
+   "fin": 17.66
   },
   {
    "mot": "un",
-   "debut": 18.922,
-   "fin": 19.056
+   "debut": 17.65,
+   "fin": 18.02
   },
   {
    "mot": "coup",
-   "debut": 19.056,
-   "fin": 19.223
+   "debut": 18.01,
+   "fin": 18.17
   },
   {
    "mot": "de",
-   "debut": 19.223,
-   "fin": 19.391
+   "debut": 18.16,
+   "fin": 18.33
   },
   {
    "mot": "vent.",
-   "debut": 19.391,
-   "fin": 19.592
+   "debut": 18.32,
+   "fin": 18.51
   },
   {
    "mot": "Le",
-   "debut": 19.612,
-   "fin": 19.789
+   "debut": 18.72,
+   "fin": 18.86
   },
   {
    "mot": "pantalon",
-   "debut": 19.789,
-   "fin": 20.283
+   "debut": 18.85,
+   "fin": 19.17
   },
   {
    "mot": "du",
-   "debut": 20.283,
-   "fin": 20.459
+   "debut": 19.16,
+   "fin": 19.28
   },
   {
    "mot": "maire",
-   "debut": 20.459,
-   "fin": 20.706
+   "debut": 19.27,
+   "fin": 19.43
   },
   {
    "mot": "tombe.",
-   "debut": 20.706,
-   "fin": 20.954
+   "debut": 19.42,
+   "fin": 19.57
   },
   {
    "mot": "Dessous ?",
-   "debut": 20.974,
-   "fin": 21.497
+   "debut": 19.62,
+   "fin": 20.03
   },
   {
    "mot": "Un",
-   "debut": 21.497,
-   "fin": 21.706
+   "debut": 20.02,
+   "fin": 20.18
   },
   {
    "mot": "slip",
-   "debut": 21.706,
-   "fin": 22.125
+   "debut": 20.17,
+   "fin": 20.59
   },
   {
    "mot": "rose.",
-   "debut": 22.125,
-   "fin": 22.492
+   "debut": 20.58,
+   "fin": 20.85
   },
   {
    "mot": "À",
-   "debut": 22.492,
-   "fin": 22.701
+   "debut": 20.84,
+   "fin": 21.17
   },
   {
    "mot": "petits",
-   "debut": 22.701,
-   "fin": 23.172
+   "debut": 21.16,
+   "fin": 21.53
   },
   {
    "mot": "cœurs.",
-   "debut": 23.172,
-   "fin": 23.538
+   "debut": 21.52,
+   "fin": 21.8
   },
   {
    "mot": "Ce",
-   "debut": 23.558,
-   "fin": 23.754
+   "debut": 22.0,
+   "fin": 22.18
   },
   {
    "mot": "soir-là,",
-   "debut": 23.754,
-   "fin": 24.224
+   "debut": 22.17,
+   "fin": 22.51
   },
   {
    "mot": "le",
-   "debut": 24.224,
-   "fin": 24.42
+   "debut": 22.5,
+   "fin": 22.84
   },
   {
    "mot": "maire",
-   "debut": 24.42,
-   "fin": 24.694
+   "debut": 22.83,
+   "fin": 23.03
   },
   {
    "mot": "a",
-   "debut": 24.694,
-   "fin": 24.851
+   "debut": 23.02,
+   "fin": 23.13
   },
   {
    "mot": "dormi",
-   "debut": 24.851,
-   "fin": 25.282
+   "debut": 23.12,
+   "fin": 23.43
   },
   {
    "mot": "en",
-   "debut": 25.282,
-   "fin": 25.439
+   "debut": 23.42,
+   "fin": 23.53
   },
   {
    "mot": "prison.",
-   "debut": 25.439,
-   "fin": 25.87
+   "debut": 23.52,
+   "fin": 23.85
   },
   {
    "mot": "Dans",
-   "debut": 25.89,
-   "fin": 26.048
+   "debut": 23.91,
+   "fin": 24.08
   },
   {
    "mot": "cette",
-   "debut": 26.048,
-   "fin": 26.237
+   "debut": 24.07,
+   "fin": 24.25
   },
   {
    "mot": "ville,",
-   "debut": 26.237,
-   "fin": 26.458
+   "debut": 24.24,
+   "fin": 24.45
   },
   {
    "mot": "porter",
-   "debut": 26.458,
-   "fin": 26.806
+   "debut": 24.44,
+   "fin": 24.79
   },
   {
    "mot": "du",
-   "debut": 26.806,
-   "fin": 26.964
+   "debut": 24.78,
+   "fin": 24.93
   },
   {
    "mot": "rose",
-   "debut": 26.964,
-   "fin": 27.185
+   "debut": 24.92,
+   "fin": 25.12
   },
   {
    "mot": "est",
-   "debut": 27.185,
-   "fin": 27.343
+   "debut": 25.11,
+   "fin": 25.26
   },
   {
    "mot": "interdit.",
-   "debut": 27.343,
-   "fin": 27.785
+   "debut": 25.25,
+   "fin": 25.65
   },
   {
    "mot": "Même",
-   "debut": 27.805,
-   "fin": 28.031
+   "debut": 25.82,
+   "fin": 26.08
   },
   {
    "mot": "pour",
-   "debut": 28.031,
-   "fin": 28.224
+   "debut": 26.07,
+   "fin": 26.28
   },
   {
    "mot": "lui.",
-   "debut": 28.224,
-   "fin": 28.513
+   "debut": 26.27,
+   "fin": 26.53
   }
  ],
  "phrases": [
   {
    "texte": "Dans cette ville, porter du rose est interdit.",
    "debut": 0.35,
-   "fin": 2.286
+   "fin": 2.05
   },
   {
    "texte": "Mardi, une mamie portait des chaussettes roses.",
-   "debut": 2.306,
-   "fin": 4.584
+   "debut": 2.07,
+   "fin": 4.02
   },
   {
    "texte": "Menottes. Prison. Elle avait quatre-vingt-douze ans.",
-   "debut": 4.604,
-   "fin": 7.046
+   "debut": 4.04,
+   "fin": 6.14
   },
   {
    "texte": "Moi, c'est Léo, dix ans.",
-   "debut": 7.066,
-   "fin": 8.648
+   "debut": 6.16,
+   "fin": 7.7
   },
   {
    "texte": "Hier, ma mère a lavé mon t-shirt avec ses chaussettes rouges.",
-   "debut": 8.668,
-   "fin": 11.716
+   "debut": 7.8,
+   "fin": 10.76
   },
   {
    "texte": "Ce matin, il est sorti tout rose.",
-   "debut": 11.736,
-   "fin": 13.557
+   "debut": 10.78,
+   "fin": 12.44
   },
   {
    "texte": "Douze secondes dehors. Trois policiers me plaquent.",
-   "debut": 13.577,
-   "fin": 16.017
+   "debut": 12.62,
+   "fin": 14.68
   },
   {
    "texte": "Au tribunal, le juge réclame dix ans de prison.",
-   "debut": 16.037,
-   "fin": 18.566
+   "debut": 14.85,
+   "fin": 17.24
   },
   {
    "texte": "Soudain, un coup de vent.",
-   "debut": 18.586,
-   "fin": 19.592
+   "debut": 17.34,
+   "fin": 18.54
   },
   {
    "texte": "Le pantalon du maire tombe.",
-   "debut": 19.612,
-   "fin": 20.954
+   "debut": 18.72,
+   "fin": 19.6
   },
   {
    "texte": "Dessous ? Un slip rose. À petits cœurs.",
-   "debut": 20.974,
-   "fin": 23.538
+   "debut": 19.62,
+   "fin": 21.82
   },
   {
    "texte": "Ce soir-là, le maire a dormi en prison.",
-   "debut": 23.558,
-   "fin": 25.87
+   "debut": 22.0,
+   "fin": 23.89
   },
   {
    "texte": "Dans cette ville, porter du rose est interdit.",
-   "debut": 25.89,
-   "fin": 27.785
+   "debut": 23.91,
+   "fin": 25.72
   },
   {
    "texte": "Même pour lui.",
-   "debut": 27.805,
-   "fin": 28.513
+   "debut": 25.82,
+   "fin": 26.6
   }
  ]
 }

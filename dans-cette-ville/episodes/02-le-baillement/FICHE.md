@@ -1,6 +1,6 @@
 # Dans cette ville… — Partie 2 : « Bâiller est interdit » (version longue)
 
-Format : 89,5 s · 1080 × 1920 · 30 i/s · H.264 + AAC · −14 LUFS · 303 mots · 55 plans (1 coupe toutes les 1,6 s)
+Format : 86 s · 1080 × 1920 · 30 i/s · H.264 + AAC · −14 LUFS · 303 mots · 55 plans (1 coupe toutes les 1,6 s)
 Fichier : `sortie/02-le-baillement.mp4`
 
 ## Gabarit

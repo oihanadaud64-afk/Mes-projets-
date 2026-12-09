@@ -1,1777 +1,1777 @@
 {
- "duree": 87.322,
+ "duree": 84.04,
  "mots": [
   {
    "mot": "Dans",
    "debut": 0.35,
-   "fin": 0.518
+   "fin": 0.54
   },
   {
    "mot": "cette",
-   "debut": 0.518,
-   "fin": 0.719
+   "debut": 0.53,
+   "fin": 0.72
   },
   {
    "mot": "ville,",
-   "debut": 0.719,
-   "fin": 0.954
+   "debut": 0.71,
+   "fin": 0.92
   },
   {
    "mot": "bâiller",
-   "debut": 0.954,
-   "fin": 1.289
+   "debut": 0.91,
+   "fin": 1.21
   },
   {
    "mot": "est",
-   "debut": 1.289,
-   "fin": 1.456
+   "debut": 1.2,
+   "fin": 1.36
   },
   {
    "mot": "interdit.",
-   "debut": 1.456,
-   "fin": 1.926
+   "debut": 1.35,
+   "fin": 1.76
   },
   {
    "mot": "Un",
-   "debut": 1.946,
-   "fin": 2.101
+   "debut": 1.97,
+   "fin": 2.11
   },
   {
    "mot": "bâillement,",
-   "debut": 2.101,
-   "fin": 2.528
+   "debut": 2.1,
+   "fin": 2.44
   },
   {
    "mot": "un",
-   "debut": 2.528,
-   "fin": 2.722
+   "debut": 2.43,
+   "fin": 2.81
   },
   {
    "mot": "an",
-   "debut": 2.722,
-   "fin": 2.916
+   "debut": 2.8,
+   "fin": 2.96
   },
   {
    "mot": "de",
-   "debut": 2.916,
-   "fin": 3.111
+   "debut": 2.95,
+   "fin": 3.11
   },
   {
    "mot": "prison.",
-   "debut": 3.111,
-   "fin": 3.538
+   "debut": 3.1,
+   "fin": 3.43
   },
   {
    "mot": "La",
-   "debut": 3.558,
-   "fin": 3.702
+   "debut": 3.57,
+   "fin": 3.74
   },
   {
    "mot": "loi",
-   "debut": 3.702,
-   "fin": 3.904
+   "debut": 3.73,
+   "fin": 3.94
   },
   {
    "mot": "est",
-   "debut": 3.904,
-   "fin": 4.019
+   "debut": 3.93,
+   "fin": 4.07
   },
   {
    "mot": "votée",
-   "debut": 4.019,
-   "fin": 4.308
+   "debut": 4.06,
+   "fin": 4.34
   },
   {
    "mot": "depuis",
-   "debut": 4.308,
-   "fin": 4.683
+   "debut": 4.33,
+   "fin": 4.7
   },
   {
    "mot": "dix",
-   "debut": 4.683,
-   "fin": 4.856
+   "debut": 4.69,
+   "fin": 4.87
   },
   {
    "mot": "ans.",
-   "debut": 4.856,
+   "debut": 4.86,
    "fin": 5.0
   },
   {
    "mot": "Le",
-   "debut": 5.02,
-   "fin": 5.214
+   "debut": 5.21,
+   "fin": 5.38
   },
   {
    "mot": "maire",
-   "debut": 5.214,
-   "fin": 5.486
+   "debut": 5.37,
+   "fin": 5.58
   },
   {
    "mot": "déteste",
-   "debut": 5.486,
-   "fin": 5.952
+   "debut": 5.57,
+   "fin": 5.92
   },
   {
    "mot": "les",
-   "debut": 5.952,
-   "fin": 6.146
+   "debut": 5.91,
+   "fin": 6.25
   },
   {
    "mot": "gens",
-   "debut": 6.146,
-   "fin": 6.379
+   "debut": 6.24,
+   "fin": 6.41
   },
   {
    "mot": "fatigués.",
-   "debut": 6.379,
-   "fin": 6.922
+   "debut": 6.4,
+   "fin": 6.8
   },
   {
    "mot": "Le",
-   "debut": 6.942,
-   "fin": 7.101
+   "debut": 7.01,
+   "fin": 7.18
   },
   {
    "mot": "boulanger",
-   "debut": 7.101,
-   "fin": 7.545
+   "debut": 7.17,
+   "fin": 7.57
   },
   {
    "mot": "a",
-   "debut": 7.545,
-   "fin": 7.672
+   "debut": 7.56,
+   "fin": 7.67
   },
   {
    "mot": "bâillé",
-   "debut": 7.672,
-   "fin": 7.99
+   "debut": 7.66,
+   "fin": 7.95
   },
   {
    "mot": "à",
-   "debut": 7.99,
-   "fin": 8.117
+   "debut": 7.94,
+   "fin": 8.06
   },
   {
    "mot": "quatre",
-   "debut": 8.117,
-   "fin": 8.34
+   "debut": 8.05,
+   "fin": 8.26
   },
   {
    "mot": "heures",
-   "debut": 8.34,
-   "fin": 8.53
+   "debut": 8.25,
+   "fin": 8.42
   },
   {
    "mot": "du",
-   "debut": 8.53,
-   "fin": 8.689
+   "debut": 8.41,
+   "fin": 8.56
   },
   {
    "mot": "matin.",
-   "debut": 8.689,
-   "fin": 9.007
+   "debut": 8.55,
+   "fin": 8.85
   },
   {
    "mot": "Prison.",
-   "debut": 9.027,
-   "fin": 9.35
+   "debut": 9.03,
+   "fin": 9.42
   },
   {
    "mot": "Une",
-   "debut": 9.37,
-   "fin": 9.539
+   "debut": 9.56,
+   "fin": 9.73
   },
   {
    "mot": "maîtresse",
-   "debut": 9.539,
-   "fin": 9.944
+   "debut": 9.72,
+   "fin": 10.04
   },
   {
    "mot": "a",
-   "debut": 9.944,
-   "fin": 10.079
+   "debut": 10.03,
+   "fin": 10.15
   },
   {
    "mot": "bâillé",
-   "debut": 10.079,
-   "fin": 10.417
+   "debut": 10.14,
+   "fin": 10.45
   },
   {
    "mot": "pendant",
-   "debut": 10.417,
-   "fin": 10.754
+   "debut": 10.44,
+   "fin": 10.71
   },
   {
    "mot": "sa",
-   "debut": 10.754,
-   "fin": 10.923
+   "debut": 10.7,
+   "fin": 10.85
   },
   {
    "mot": "propre",
-   "debut": 10.923,
-   "fin": 11.227
+   "debut": 10.84,
+   "fin": 11.09
   },
   {
    "mot": "dictée.",
-   "debut": 11.227,
-   "fin": 11.599
+   "debut": 11.08,
+   "fin": 11.48
   },
   {
    "mot": "Prison.",
-   "debut": 11.619,
-   "fin": 11.949
+   "debut": 11.69,
+   "fin": 12.03
   },
   {
    "mot": "Même",
-   "debut": 11.969,
-   "fin": 12.179
+   "debut": 12.22,
+   "fin": 12.44
   },
   {
    "mot": "le",
-   "debut": 12.179,
-   "fin": 12.329
+   "debut": 12.43,
+   "fin": 12.57
   },
   {
    "mot": "chien",
-   "debut": 12.329,
-   "fin": 12.539
+   "debut": 12.56,
+   "fin": 12.76
   },
   {
    "mot": "du",
-   "debut": 12.539,
-   "fin": 12.689
+   "debut": 12.75,
+   "fin": 12.89
   },
   {
    "mot": "voisin.",
-   "debut": 12.689,
-   "fin": 13.02
+   "debut": 12.88,
+   "fin": 13.19
   },
   {
    "mot": "Un",
-   "debut": 13.04,
-   "fin": 13.208
+   "debut": 13.4,
+   "fin": 13.56
   },
   {
    "mot": "an",
-   "debut": 13.208,
-   "fin": 13.376
+   "debut": 13.55,
+   "fin": 13.68
   },
   {
    "mot": "de",
-   "debut": 13.376,
-   "fin": 13.544
+   "debut": 13.67,
+   "fin": 13.8
   },
   {
    "mot": "niche",
-   "debut": 13.544,
-   "fin": 13.78
+   "debut": 13.79,
+   "fin": 13.97
   },
   {
    "mot": "fermée.",
-   "debut": 13.78,
-   "fin": 14.15
+   "debut": 13.96,
+   "fin": 14.26
   },
   {
    "mot": "Moi,",
-   "debut": 14.17,
-   "fin": 14.516
+   "debut": 14.31,
+   "fin": 14.59
   },
   {
    "mot": "c'est",
-   "debut": 14.516,
-   "fin": 14.764
+   "debut": 14.58,
+   "fin": 14.94
   },
   {
    "mot": "Inès,",
-   "debut": 14.764,
-   "fin": 15.259
+   "debut": 14.93,
+   "fin": 15.29
   },
   {
    "mot": "neuf",
-   "debut": 15.259,
-   "fin": 15.556
+   "debut": 15.28,
+   "fin": 15.7
   },
   {
    "mot": "ans.",
-   "debut": 15.556,
-   "fin": 15.803
+   "debut": 15.69,
+   "fin": 15.87
   },
   {
    "mot": "Je",
-   "debut": 15.823,
-   "fin": 16.011
+   "debut": 16.07,
+   "fin": 16.25
   },
   {
    "mot": "dors",
-   "debut": 16.011,
-   "fin": 16.274
+   "debut": 16.24,
+   "fin": 16.43
   },
   {
    "mot": "quatre",
-   "debut": 16.274,
-   "fin": 16.537
+   "debut": 16.42,
+   "fin": 16.65
   },
   {
    "mot": "heures",
-   "debut": 16.537,
-   "fin": 16.763
+   "debut": 16.64,
+   "fin": 16.81
   },
   {
    "mot": "par",
-   "debut": 16.763,
-   "fin": 16.988
+   "debut": 16.8,
+   "fin": 17.0
   },
   {
    "mot": "nuit.",
-   "debut": 16.988,
-   "fin": 17.326
+   "debut": 16.99,
+   "fin": 17.23
   },
   {
    "mot": "Mon",
-   "debut": 17.346,
-   "fin": 17.501
+   "debut": 17.42,
+   "fin": 17.62
   },
   {
    "mot": "petit",
-   "debut": 17.501,
-   "fin": 17.779
+   "debut": 17.61,
+   "fin": 17.9
   },
   {
    "mot": "frère",
-   "debut": 17.779,
-   "fin": 18.026
+   "debut": 17.89,
+   "fin": 18.13
   },
   {
    "mot": "pleure",
-   "debut": 18.026,
-   "fin": 18.273
+   "debut": 18.12,
+   "fin": 18.41
   },
   {
    "mot": "jusqu'au",
-   "debut": 18.273,
-   "fin": 18.583
+   "debut": 18.4,
+   "fin": 18.72
   },
   {
    "mot": "matin.",
-   "debut": 18.583,
-   "fin": 18.892
+   "debut": 18.71,
+   "fin": 19.08
   },
   {
    "mot": "Un",
-   "debut": 18.912,
-   "fin": 19.062
+   "debut": 19.13,
+   "fin": 19.29
   },
   {
    "mot": "jour,",
-   "debut": 19.062,
-   "fin": 19.326
+   "debut": 19.28,
+   "fin": 19.5
   },
   {
    "mot": "papi",
-   "debut": 19.326,
-   "fin": 19.703
+   "debut": 19.49,
+   "fin": 20.0
   },
   {
    "mot": "m'a",
-   "debut": 19.703,
-   "fin": 19.891
+   "debut": 19.99,
+   "fin": 20.15
   },
   {
    "mot": "donné",
-   "debut": 19.891,
-   "fin": 20.268
+   "debut": 20.14,
+   "fin": 20.45
   },
   {
    "mot": "un",
-   "debut": 20.268,
-   "fin": 20.419
+   "debut": 20.44,
+   "fin": 20.57
   },
   {
    "mot": "conseil.",
-   "debut": 20.419,
-   "fin": 20.833
+   "debut": 20.56,
+   "fin": 20.9
   },
   {
    "mot": "Si",
-   "debut": 20.853,
-   "fin": 21.045
+   "debut": 21.11,
+   "fin": 21.29
   },
   {
    "mot": "un",
-   "debut": 21.045,
-   "fin": 21.237
+   "debut": 21.28,
+   "fin": 21.42
   },
   {
    "mot": "bâillement",
-   "debut": 21.237,
-   "fin": 21.66
+   "debut": 21.41,
+   "fin": 21.71
   },
   {
    "mot": "arrive,",
-   "debut": 21.66,
-   "fin": 22.044
+   "debut": 21.7,
+   "fin": 21.98
   },
   {
    "mot": "pense",
-   "debut": 22.044,
-   "fin": 22.313
+   "debut": 21.97,
+   "fin": 22.38
   },
   {
    "mot": "à",
-   "debut": 22.313,
-   "fin": 22.467
+   "debut": 22.37,
+   "fin": 22.49
   },
   {
    "mot": "un",
-   "debut": 22.467,
-   "fin": 22.62
+   "debut": 22.48,
+   "fin": 22.59
   },
   {
    "mot": "citron.",
-   "debut": 22.62,
-   "fin": 23.043
+   "debut": 22.58,
+   "fin": 22.92
   },
   {
    "mot": "Le",
-   "debut": 23.063,
-   "fin": 23.297
+   "debut": 23.11,
+   "fin": 23.3
   },
   {
    "mot": "citron,",
-   "debut": 23.297,
-   "fin": 23.813
+   "debut": 23.29,
+   "fin": 23.67
   },
   {
    "mot": "ça",
-   "debut": 23.813,
-   "fin": 24.047
+   "debut": 23.66,
+   "fin": 24.03
   },
   {
    "mot": "ferme",
-   "debut": 24.047,
-   "fin": 24.422
+   "debut": 24.02,
+   "fin": 24.28
   },
   {
    "mot": "la",
-   "debut": 24.422,
-   "fin": 24.657
+   "debut": 24.27,
+   "fin": 24.44
   },
   {
    "mot": "bouche.",
-   "debut": 24.657,
-   "fin": 24.985
+   "debut": 24.43,
+   "fin": 24.66
   },
   {
    "mot": "Papi",
-   "debut": 25.005,
-   "fin": 25.338
+   "debut": 24.83,
+   "fin": 25.17
   },
   {
    "mot": "a",
-   "debut": 25.338,
-   "fin": 25.47
+   "debut": 25.16,
+   "fin": 25.28
   },
   {
    "mot": "bâillé",
-   "debut": 25.47,
-   "fin": 25.803
+   "debut": 25.27,
+   "fin": 25.57
   },
   {
    "mot": "à",
-   "debut": 25.803,
-   "fin": 25.936
+   "debut": 25.56,
+   "fin": 25.68
   },
   {
    "mot": "son",
-   "debut": 25.936,
-   "fin": 26.135
+   "debut": 25.67,
+   "fin": 25.85
   },
   {
    "mot": "anniversaire.",
-   "debut": 26.135,
-   "fin": 26.767
+   "debut": 25.84,
+   "fin": 26.39
   },
   {
    "mot": "Trois",
-   "debut": 26.787,
-   "fin": 27.01
+   "debut": 26.5,
+   "fin": 26.74
   },
   {
    "mot": "ans",
-   "debut": 27.01,
-   "fin": 27.15
+   "debut": 26.73,
+   "fin": 26.87
   },
   {
    "mot": "de",
-   "debut": 27.15,
-   "fin": 27.289
+   "debut": 26.86,
+   "fin": 26.99
   },
   {
    "mot": "prison.",
-   "debut": 27.289,
-   "fin": 27.596
+   "debut": 26.98,
+   "fin": 27.27
   },
   {
    "mot": "Lundi,",
-   "debut": 27.616,
-   "fin": 28.036
+   "debut": 27.36,
+   "fin": 27.68
   },
   {
    "mot": "le",
-   "debut": 28.036,
-   "fin": 28.246
+   "debut": 27.67,
+   "fin": 28.03
   },
   {
    "mot": "maire",
-   "debut": 28.246,
-   "fin": 28.539
+   "debut": 28.02,
+   "fin": 28.23
   },
   {
    "mot": "annonce",
-   "debut": 28.539,
-   "fin": 28.959
+   "debut": 28.22,
+   "fin": 28.52
   },
   {
    "mot": "un",
-   "debut": 28.959,
-   "fin": 29.127
+   "debut": 28.51,
+   "fin": 28.64
   },
   {
    "mot": "discours",
-   "debut": 29.127,
-   "fin": 29.63
+   "debut": 28.63,
+   "fin": 29.03
   },
   {
    "mot": "de",
-   "debut": 29.63,
-   "fin": 29.84
+   "debut": 29.02,
+   "fin": 29.18
   },
   {
    "mot": "trois",
-   "debut": 29.84,
-   "fin": 30.175
+   "debut": 29.17,
+   "fin": 29.41
   },
   {
    "mot": "heures.",
-   "debut": 30.175,
-   "fin": 30.427
+   "debut": 29.4,
+   "fin": 29.58
   },
   {
    "mot": "Présence",
-   "debut": 30.447,
-   "fin": 30.892
+   "debut": 29.79,
+   "fin": 30.18
   },
   {
    "mot": "obligatoire.",
-   "debut": 30.892,
-   "fin": 31.633
+   "debut": 30.17,
+   "fin": 30.94
   },
   {
    "mot": "Deux",
-   "debut": 31.633,
-   "fin": 31.819
+   "debut": 30.93,
+   "fin": 31.09
   },
   {
    "mot": "mille",
-   "debut": 31.819,
-   "fin": 32.078
+   "debut": 31.08,
+   "fin": 31.3
   },
   {
    "mot": "personnes",
-   "debut": 32.078,
-   "fin": 32.523
+   "debut": 31.29,
+   "fin": 31.66
   },
   {
    "mot": "sur",
-   "debut": 32.523,
-   "fin": 32.746
+   "debut": 31.65,
+   "fin": 31.84
   },
   {
    "mot": "la",
-   "debut": 32.746,
-   "fin": 32.931
+   "debut": 31.83,
+   "fin": 32.03
   },
   {
    "mot": "place.",
-   "debut": 32.931,
-   "fin": 33.227
+   "debut": 32.02,
+   "fin": 32.26
   },
   {
    "mot": "Et",
-   "debut": 33.247,
-   "fin": 33.384
+   "debut": 32.43,
+   "fin": 32.59
   },
   {
    "mot": "il",
-   "debut": 33.384,
-   "fin": 33.554
+   "debut": 32.58,
+   "fin": 32.72
   },
   {
    "mot": "y",
-   "debut": 33.554,
-   "fin": 33.69
+   "debut": 32.71,
+   "fin": 32.82
   },
   {
    "mot": "a",
-   "debut": 33.69,
-   "fin": 33.826
+   "debut": 32.81,
+   "fin": 32.92
   },
   {
    "mot": "Brutus.",
-   "debut": 33.826,
-   "fin": 34.235
+   "debut": 32.91,
+   "fin": 33.22
   },
   {
    "mot": "Brutus",
-   "debut": 34.255,
-   "fin": 34.685
+   "debut": 33.28,
+   "fin": 33.69
   },
   {
    "mot": "compte",
-   "debut": 34.685,
-   "fin": 34.935
+   "debut": 33.68,
+   "fin": 33.98
   },
   {
    "mot": "les",
-   "debut": 34.935,
-   "fin": 35.114
+   "debut": 33.97,
+   "fin": 34.13
   },
   {
    "mot": "bâillements.",
-   "debut": 35.114,
-   "fin": 35.508
+   "debut": 34.12,
+   "fin": 34.48
   },
   {
    "mot": "Il",
-   "debut": 35.508,
-   "fin": 35.687
+   "debut": 34.47,
+   "fin": 34.77
   },
   {
    "mot": "adore",
-   "debut": 35.687,
-   "fin": 36.045
+   "debut": 34.76,
+   "fin": 35.09
   },
   {
    "mot": "son",
-   "debut": 36.045,
-   "fin": 36.224
+   "debut": 35.08,
+   "fin": 35.25
   },
   {
    "mot": "travail.",
-   "debut": 36.224,
-   "fin": 36.653
+   "debut": 35.24,
+   "fin": 35.62
   },
   {
    "mot": "L'an",
-   "debut": 36.673,
-   "fin": 36.924
+   "debut": 35.75,
+   "fin": 35.95
   },
   {
    "mot": "dernier,",
-   "debut": 36.924,
-   "fin": 37.425
+   "debut": 35.94,
+   "fin": 36.28
   },
   {
    "mot": "il",
-   "debut": 37.425,
-   "fin": 37.634
+   "debut": 36.27,
+   "fin": 36.62
   },
   {
    "mot": "a",
-   "debut": 37.634,
-   "fin": 37.802
+   "debut": 36.61,
+   "fin": 36.73
   },
   {
    "mot": "arrêté",
-   "debut": 37.802,
-   "fin": 38.345
+   "debut": 36.72,
+   "fin": 37.11
   },
   {
    "mot": "quarante-deux",
-   "debut": 38.345,
-   "fin": 38.972
+   "debut": 37.1,
+   "fin": 37.53
   },
   {
    "mot": "personnes.",
-   "debut": 38.972,
-   "fin": 39.473
+   "debut": 37.52,
+   "fin": 37.87
   },
   {
    "mot": "Record.",
-   "debut": 39.473,
-   "fin": 39.933
+   "debut": 37.86,
+   "fin": 38.18
   },
   {
    "mot": "Première",
-   "debut": 39.953,
-   "fin": 40.492
+   "debut": 38.39,
+   "fin": 38.81
   },
   {
    "mot": "heure.",
-   "debut": 40.492,
-   "fin": 40.74
+   "debut": 38.8,
+   "fin": 39.17
   },
   {
    "mot": "Je",
-   "debut": 40.74,
-   "fin": 40.948
+   "debut": 39.16,
+   "fin": 39.32
   },
   {
    "mot": "pense",
-   "debut": 40.948,
-   "fin": 41.238
+   "debut": 39.31,
+   "fin": 39.56
   },
   {
    "mot": "au",
-   "debut": 41.238,
-   "fin": 41.403
+   "debut": 39.55,
+   "fin": 39.68
   },
   {
    "mot": "citron.",
-   "debut": 41.403,
-   "fin": 41.859
+   "debut": 39.67,
+   "fin": 40.01
   },
   {
    "mot": "Ça",
-   "debut": 41.879,
-   "fin": 42.156
+   "debut": 40.18,
+   "fin": 40.35
   },
   {
    "mot": "marche.",
-   "debut": 42.156,
-   "fin": 42.598
+   "debut": 40.34,
+   "fin": 40.59
   },
   {
    "mot": "Deuxième",
-   "debut": 42.618,
-   "fin": 43.068
+   "debut": 40.8,
+   "fin": 41.17
   },
   {
    "mot": "heure.",
-   "debut": 43.068,
-   "fin": 43.292
+   "debut": 41.16,
+   "fin": 41.34
   },
   {
    "mot": "Un",
-   "debut": 43.292,
-   "fin": 43.442
+   "debut": 41.33,
+   "fin": 41.54
   },
   {
    "mot": "monsieur",
-   "debut": 43.442,
-   "fin": 43.854
+   "debut": 41.53,
+   "fin": 41.85
   },
   {
    "mot": "bâille",
-   "debut": 43.854,
-   "fin": 44.116
+   "debut": 41.84,
+   "fin": 42.04
   },
   {
    "mot": "au",
-   "debut": 44.116,
-   "fin": 44.266
+   "debut": 42.03,
+   "fin": 42.18
   },
   {
    "mot": "premier",
-   "debut": 44.266,
-   "fin": 44.716
+   "debut": 42.17,
+   "fin": 42.52
   },
   {
    "mot": "rang.",
-   "debut": 44.716,
-   "fin": 44.941
+   "debut": 42.51,
+   "fin": 42.68
   },
   {
    "mot": "Brutus",
-   "debut": 44.961,
-   "fin": 45.404
+   "debut": 42.84,
+   "fin": 43.24
   },
   {
    "mot": "le",
-   "debut": 45.404,
-   "fin": 45.589
+   "debut": 43.23,
+   "fin": 43.43
   },
   {
    "mot": "plaque",
-   "debut": 45.589,
-   "fin": 45.885
+   "debut": 43.42,
+   "fin": 43.7
   },
   {
    "mot": "en",
-   "debut": 45.885,
-   "fin": 46.033
+   "debut": 43.69,
+   "fin": 43.82
   },
   {
    "mot": "deux",
-   "debut": 46.033,
-   "fin": 46.218
+   "debut": 43.81,
+   "fin": 43.98
   },
   {
    "mot": "secondes.",
-   "debut": 46.218,
-   "fin": 46.624
+   "debut": 43.97,
+   "fin": 44.31
   },
   {
    "mot": "Compteur :",
-   "debut": 46.644,
-   "fin": 46.977
+   "debut": 44.52,
+   "fin": 44.85
   },
   {
    "mot": "sept",
-   "debut": 46.977,
-   "fin": 47.188
+   "debut": 44.84,
+   "fin": 45.03
   },
   {
    "mot": "arrestations.",
-   "debut": 47.188,
-   "fin": 47.762
+   "debut": 45.02,
+   "fin": 45.58
   },
   {
    "mot": "Autour",
-   "debut": 47.782,
-   "fin": 48.125
+   "debut": 45.79,
+   "fin": 46.11
   },
   {
    "mot": "de",
-   "debut": 48.125,
-   "fin": 48.297
+   "debut": 46.1,
+   "fin": 46.24
   },
   {
    "mot": "moi,",
-   "debut": 48.297,
-   "fin": 48.536
+   "debut": 46.23,
+   "fin": 46.63
   },
   {
    "mot": "tout",
-   "debut": 48.536,
-   "fin": 48.708
+   "debut": 46.62,
+   "fin": 46.77
   },
   {
    "mot": "le",
-   "debut": 48.708,
-   "fin": 48.879
+   "debut": 46.76,
+   "fin": 46.9
   },
   {
    "mot": "monde",
-   "debut": 48.879,
-   "fin": 49.119
+   "debut": 46.89,
+   "fin": 47.09
   },
   {
    "mot": "se",
-   "debut": 49.119,
-   "fin": 49.29
+   "debut": 47.08,
+   "fin": 47.26
   },
   {
    "mot": "pince",
-   "debut": 49.29,
-   "fin": 49.53
+   "debut": 47.25,
+   "fin": 47.46
   },
   {
    "mot": "les",
-   "debut": 49.53,
-   "fin": 49.702
+   "debut": 47.45,
+   "fin": 47.59
   },
   {
    "mot": "joues.",
-   "debut": 49.702,
-   "fin": 49.907
+   "debut": 47.58,
+   "fin": 47.76
   },
   {
    "mot": "Troisième",
-   "debut": 49.927,
-   "fin": 50.499
+   "debut": 47.91,
+   "fin": 48.35
   },
   {
    "mot": "heure.",
-   "debut": 50.499,
-   "fin": 50.744
+   "debut": 48.34,
+   "fin": 48.72
   },
   {
    "mot": "Mes",
-   "debut": 50.744,
-   "fin": 50.949
+   "debut": 48.71,
+   "fin": 48.86
   },
   {
    "mot": "yeux",
-   "debut": 50.949,
-   "fin": 51.235
+   "debut": 48.85,
+   "fin": 49.06
   },
   {
    "mot": "se",
-   "debut": 51.235,
-   "fin": 51.439
+   "debut": 49.05,
+   "fin": 49.2
   },
   {
    "mot": "ferment",
-   "debut": 51.439,
-   "fin": 51.766
+   "debut": 49.19,
+   "fin": 49.46
   },
   {
    "mot": "tout",
-   "debut": 51.766,
-   "fin": 51.97
+   "debut": 49.45,
+   "fin": 49.6
   },
   {
    "mot": "seuls.",
-   "debut": 51.97,
-   "fin": 52.256
+   "debut": 49.59,
+   "fin": 49.8
   },
   {
    "mot": "Le",
-   "debut": 52.276,
-   "fin": 52.438
+   "debut": 50.01,
+   "fin": 50.18
   },
   {
    "mot": "maire",
-   "debut": 52.438,
-   "fin": 52.664
+   "debut": 50.17,
+   "fin": 50.37
   },
   {
    "mot": "parle",
-   "debut": 52.664,
-   "fin": 52.923
+   "debut": 50.36,
+   "fin": 50.63
   },
   {
    "mot": "de",
-   "debut": 52.923,
-   "fin": 53.085
+   "debut": 50.62,
+   "fin": 50.77
   },
   {
    "mot": "la",
-   "debut": 53.085,
-   "fin": 53.247
+   "debut": 50.76,
+   "fin": 50.9
   },
   {
    "mot": "taxe",
-   "debut": 53.247,
-   "fin": 53.506
+   "debut": 50.89,
+   "fin": 51.12
   },
   {
    "mot": "sur",
-   "debut": 53.506,
-   "fin": 53.7
+   "debut": 51.11,
+   "fin": 51.29
   },
   {
    "mot": "les",
-   "debut": 53.7,
-   "fin": 53.895
+   "debut": 51.28,
+   "fin": 51.45
   },
   {
    "mot": "oreillers.",
-   "debut": 53.895,
-   "fin": 54.316
+   "debut": 51.44,
+   "fin": 51.8
   },
   {
    "mot": "Il",
-   "debut": 54.336,
-   "fin": 54.515
+   "debut": 52.03,
+   "fin": 52.23
   },
   {
    "mot": "reste",
-   "debut": 54.515,
-   "fin": 54.803
+   "debut": 52.22,
+   "fin": 52.52
   },
   {
    "mot": "dix",
-   "debut": 54.803,
-   "fin": 54.982
+   "debut": 52.51,
+   "fin": 52.69
   },
   {
    "mot": "minutes.",
-   "debut": 54.982,
-   "fin": 55.377
+   "debut": 52.68,
+   "fin": 53.24
   },
   {
    "mot": "Ma",
-   "debut": 55.377,
-   "fin": 55.557
+   "debut": 53.23,
+   "fin": 53.41
   },
   {
    "mot": "bouche",
-   "debut": 55.557,
-   "fin": 55.808
+   "debut": 53.4,
+   "fin": 53.64
   },
   {
    "mot": "s'ouvre",
-   "debut": 55.808,
-   "fin": 56.096
+   "debut": 53.63,
+   "fin": 53.91
   },
   {
    "mot": "toute",
-   "debut": 56.096,
-   "fin": 56.311
+   "debut": 53.9,
+   "fin": 54.11
   },
   {
    "mot": "seule.",
-   "debut": 56.311,
-   "fin": 56.563
+   "debut": 54.1,
+   "fin": 54.34
   },
   {
    "mot": "Le",
-   "debut": 56.583,
-   "fin": 56.824
+   "debut": 54.51,
+   "fin": 54.72
   },
   {
    "mot": "bâillement",
-   "debut": 56.824,
-   "fin": 57.356
+   "debut": 54.71,
+   "fin": 55.09
   },
   {
    "mot": "monte.",
-   "debut": 57.356,
-   "fin": 57.694
+   "debut": 55.08,
+   "fin": 55.55
   },
   {
    "mot": "Citron.",
-   "debut": 57.694,
-   "fin": 58.225
+   "debut": 55.54,
+   "fin": 56.08
   },
   {
    "mot": "Citron.",
-   "debut": 58.225,
-   "fin": 58.757
+   "debut": 56.07,
+   "fin": 56.71
   },
   {
    "mot": "Citron.",
-   "debut": 58.757,
-   "fin": 59.288
+   "debut": 56.7,
+   "fin": 57.13
   },
   {
    "mot": "Brutus",
-   "debut": 59.308,
-   "fin": 59.79
+   "debut": 57.34,
+   "fin": 57.75
   },
   {
    "mot": "me",
-   "debut": 59.79,
-   "fin": 59.99
+   "debut": 57.74,
+   "fin": 57.91
   },
   {
    "mot": "fixe.",
-   "debut": 59.99,
-   "fin": 60.311
+   "debut": 57.9,
+   "fin": 58.16
   },
   {
    "mot": "Il",
-   "debut": 60.311,
-   "fin": 60.512
+   "debut": 58.15,
+   "fin": 58.51
   },
   {
    "mot": "sort",
-   "debut": 60.512,
-   "fin": 60.793
+   "debut": 58.5,
+   "fin": 58.73
   },
   {
    "mot": "ses",
-   "debut": 60.793,
-   "fin": 60.994
+   "debut": 58.72,
+   "fin": 58.89
   },
   {
    "mot": "menottes.",
-   "debut": 60.994,
-   "fin": 61.435
+   "debut": 58.88,
+   "fin": 59.23
   },
   {
    "mot": "Et",
-   "debut": 61.455,
-   "fin": 61.608
+   "debut": 59.44,
+   "fin": 59.59
   },
   {
    "mot": "soudain,",
-   "debut": 61.608,
-   "fin": 61.99
+   "debut": 59.58,
+   "fin": 59.87
   },
   {
    "mot": "un",
-   "debut": 61.99,
-   "fin": 62.181
+   "debut": 59.86,
+   "fin": 60.28
   },
   {
    "mot": "énorme",
-   "debut": 62.181,
-   "fin": 62.601
+   "debut": 60.27,
+   "fin": 60.59
   },
   {
    "mot": "bâillement",
-   "debut": 62.601,
-   "fin": 63.022
+   "debut": 60.58,
+   "fin": 60.9
   },
   {
    "mot": "dans",
-   "debut": 63.022,
-   "fin": 63.213
+   "debut": 60.89,
+   "fin": 61.05
   },
   {
    "mot": "les",
-   "debut": 63.213,
-   "fin": 63.404
+   "debut": 61.04,
+   "fin": 61.19
   },
   {
    "mot": "haut-parleurs.",
-   "debut": 63.404,
-   "fin": 63.977
+   "debut": 61.18,
+   "fin": 61.62
   },
   {
    "mot": "Deux",
-   "debut": 63.997,
-   "fin": 64.186
+   "debut": 61.84,
+   "fin": 62.04
   },
   {
    "mot": "mille",
-   "debut": 64.186,
-   "fin": 64.412
+   "debut": 62.03,
+   "fin": 62.23
   },
   {
    "mot": "têtes",
-   "debut": 64.412,
-   "fin": 64.677
+   "debut": 62.22,
+   "fin": 62.46
   },
   {
    "mot": "se",
-   "debut": 64.677,
-   "fin": 64.866
+   "debut": 62.45,
+   "fin": 62.62
   },
   {
    "mot": "tournent.",
-   "debut": 64.866,
-   "fin": 65.168
+   "debut": 62.61,
+   "fin": 62.89
   },
   {
    "mot": "Ce",
-   "debut": 65.188,
-   "fin": 65.344
+   "debut": 63.06,
+   "fin": 63.22
   },
   {
    "mot": "n'est",
-   "debut": 65.344,
-   "fin": 65.499
+   "debut": 63.21,
+   "fin": 63.35
   },
   {
    "mot": "pas",
-   "debut": 65.499,
-   "fin": 65.655
+   "debut": 63.34,
+   "fin": 63.49
   },
   {
    "mot": "moi.",
-   "debut": 65.655,
-   "fin": 65.873
+   "debut": 63.48,
+   "fin": 63.67
   },
   {
    "mot": "C'est",
-   "debut": 65.893,
-   "fin": 66.123
+   "debut": 63.88,
+   "fin": 64.08
   },
   {
    "mot": "le",
-   "debut": 66.123,
-   "fin": 66.353
+   "debut": 64.07,
+   "fin": 64.24
   },
   {
    "mot": "maire.",
-   "debut": 66.353,
-   "fin": 66.675
+   "debut": 64.23,
+   "fin": 64.67
   },
   {
    "mot": "Au",
-   "debut": 66.675,
-   "fin": 66.859
+   "debut": 64.66,
+   "fin": 64.8
   },
   {
    "mot": "micro.",
-   "debut": 66.859,
-   "fin": 67.365
+   "debut": 64.79,
+   "fin": 65.21
   },
   {
    "mot": "Son",
-   "debut": 67.385,
-   "fin": 67.588
+   "debut": 65.35,
+   "fin": 65.54
   },
   {
    "mot": "propre",
-   "debut": 67.588,
-   "fin": 67.953
+   "debut": 65.53,
+   "fin": 65.82
   },
   {
    "mot": "discours",
-   "debut": 67.953,
-   "fin": 68.439
+   "debut": 65.81,
+   "fin": 66.24
   },
   {
    "mot": "l'a",
-   "debut": 68.439,
-   "fin": 68.642
+   "debut": 66.23,
+   "fin": 66.44
   },
   {
    "mot": "endormi.",
-   "debut": 68.642,
-   "fin": 69.21
+   "debut": 66.43,
+   "fin": 66.87
   },
   {
    "mot": "Il",
-   "debut": 69.23,
-   "fin": 69.406
+   "debut": 67.09,
+   "fin": 67.26
   },
   {
    "mot": "ronflait",
-   "debut": 69.406,
-   "fin": 69.793
+   "debut": 67.25,
+   "fin": 67.57
   },
   {
    "mot": "presque.",
-   "debut": 69.793,
-   "fin": 70.109
+   "debut": 67.56,
+   "fin": 67.81
   },
   {
    "mot": "Brutus",
-   "debut": 70.129,
-   "fin": 70.617
+   "debut": 67.86,
+   "fin": 68.26
   },
   {
    "mot": "regarde",
-   "debut": 70.617,
-   "fin": 71.105
+   "debut": 68.25,
+   "fin": 68.65
   },
   {
    "mot": "ses",
-   "debut": 71.105,
-   "fin": 71.308
+   "debut": 68.64,
+   "fin": 68.8
   },
   {
    "mot": "menottes.",
-   "debut": 71.308,
-   "fin": 71.755
+   "debut": 68.79,
+   "fin": 69.14
   },
   {
    "mot": "Puis",
-   "debut": 71.755,
-   "fin": 72.12
+   "debut": 69.13,
+   "fin": 69.67
   },
   {
    "mot": "le",
-   "debut": 72.12,
-   "fin": 72.324
+   "debut": 69.66,
+   "fin": 69.82
   },
   {
    "mot": "maire.",
-   "debut": 72.324,
-   "fin": 72.608
+   "debut": 69.81,
+   "fin": 70.03
   },
   {
    "mot": "Puis",
-   "debut": 72.628,
-   "fin": 72.901
+   "debut": 70.24,
+   "fin": 70.48
   },
   {
    "mot": "ses",
-   "debut": 72.901,
-   "fin": 73.052
+   "debut": 70.47,
+   "fin": 70.6
   },
   {
    "mot": "menottes.",
-   "debut": 73.052,
-   "fin": 73.385
+   "debut": 70.59,
+   "fin": 70.88
   },
   {
    "mot": "Clic.",
-   "debut": 73.405,
-   "fin": 73.716
+   "debut": 71.04,
+   "fin": 71.36
   },
   {
    "mot": "Un",
-   "debut": 73.716,
-   "fin": 73.911
+   "debut": 71.35,
+   "fin": 71.7
   },
   {
    "mot": "an",
-   "debut": 73.911,
-   "fin": 74.105
+   "debut": 71.69,
+   "fin": 71.84
   },
   {
    "mot": "de",
-   "debut": 74.105,
-   "fin": 74.299
+   "debut": 71.83,
+   "fin": 71.98
   },
   {
    "mot": "prison.",
-   "debut": 74.299,
-   "fin": 74.727
+   "debut": 71.97,
+   "fin": 72.28
   },
   {
    "mot": "Brutus",
-   "debut": 74.747,
-   "fin": 75.184
+   "debut": 72.48,
+   "fin": 72.86
   },
   {
    "mot": "a",
-   "debut": 75.184,
-   "fin": 75.33
+   "debut": 72.85,
+   "fin": 72.98
   },
   {
    "mot": "battu",
-   "debut": 75.33,
-   "fin": 75.694
+   "debut": 72.97,
+   "fin": 73.26
   },
   {
    "mot": "son",
-   "debut": 75.694,
-   "fin": 75.876
+   "debut": 73.25,
+   "fin": 73.4
   },
   {
    "mot": "record.",
-   "debut": 75.876,
-   "fin": 76.277
+   "debut": 73.39,
+   "fin": 73.71
   },
   {
    "mot": "Le",
-   "debut": 76.297,
-   "fin": 76.508
+   "debut": 73.78,
+   "fin": 73.94
   },
   {
    "mot": "lendemain,",
-   "debut": 76.508,
-   "fin": 76.971
+   "debut": 73.93,
+   "fin": 74.24
   },
   {
    "mot": "papi",
-   "debut": 76.971,
-   "fin": 77.392
+   "debut": 74.23,
+   "fin": 74.73
   },
   {
    "mot": "est",
-   "debut": 77.392,
-   "fin": 77.56
+   "debut": 74.72,
+   "fin": 74.85
   },
   {
    "mot": "sorti",
-   "debut": 77.56,
-   "fin": 78.023
+   "debut": 74.84,
+   "fin": 75.16
   },
   {
    "mot": "de",
-   "debut": 78.023,
-   "fin": 78.234
+   "debut": 75.15,
+   "fin": 75.3
   },
   {
    "mot": "prison.",
-   "debut": 78.234,
-   "fin": 78.697
+   "debut": 75.29,
+   "fin": 75.6
   },
   {
    "mot": "Le",
-   "debut": 78.717,
-   "fin": 78.888
+   "debut": 75.8,
+   "fin": 75.98
   },
   {
    "mot": "maire",
-   "debut": 78.888,
-   "fin": 79.128
+   "debut": 75.97,
+   "fin": 76.17
   },
   {
    "mot": "a",
-   "debut": 79.128,
-   "fin": 79.265
+   "debut": 76.16,
+   "fin": 76.3
   },
   {
    "mot": "pris",
-   "debut": 79.265,
-   "fin": 79.505
+   "debut": 76.29,
+   "fin": 76.49
   },
   {
    "mot": "sa",
-   "debut": 79.505,
-   "fin": 79.676
+   "debut": 76.48,
+   "fin": 76.64
   },
   {
    "mot": "cellule.",
-   "debut": 79.676,
-   "fin": 80.053
+   "debut": 76.63,
+   "fin": 76.95
   },
   {
    "mot": "Sur",
-   "debut": 80.073,
-   "fin": 80.295
+   "debut": 77.0,
+   "fin": 77.19
   },
   {
    "mot": "le",
-   "debut": 80.295,
-   "fin": 80.479
+   "debut": 77.18,
+   "fin": 77.32
   },
   {
    "mot": "lit,",
-   "debut": 80.479,
-   "fin": 80.701
+   "debut": 77.31,
+   "fin": 77.7
   },
   {
    "mot": "papi",
-   "debut": 80.701,
-   "fin": 81.07
+   "debut": 77.69,
+   "fin": 77.94
   },
   {
    "mot": "lui",
-   "debut": 81.07,
-   "fin": 81.365
+   "debut": 77.93,
+   "fin": 78.14
   },
   {
    "mot": "a",
-   "debut": 81.365,
-   "fin": 81.513
+   "debut": 78.13,
+   "fin": 78.24
   },
   {
    "mot": "laissé",
-   "debut": 81.513,
-   "fin": 81.882
+   "debut": 78.23,
+   "fin": 78.49
   },
   {
    "mot": "un",
-   "debut": 81.882,
-   "fin": 82.03
+   "debut": 78.48,
+   "fin": 78.59
   },
   {
    "mot": "cadeau.",
-   "debut": 82.03,
-   "fin": 82.399
+   "debut": 78.58,
+   "fin": 78.83
   },
   {
    "mot": "Un",
-   "debut": 82.419,
-   "fin": 82.552
+   "debut": 79.01,
+   "fin": 79.19
   },
   {
    "mot": "citron.",
-   "debut": 82.552,
-   "fin": 82.918
+   "debut": 79.18,
+   "fin": 79.58
   },
   {
    "mot": "Ce",
-   "debut": 82.938,
-   "fin": 83.165
+   "debut": 79.78,
+   "fin": 79.97
   },
   {
    "mot": "soir-là,",
-   "debut": 83.165,
-   "fin": 83.711
+   "debut": 79.96,
+   "fin": 80.35
   },
   {
    "mot": "j'ai",
-   "debut": 83.711,
-   "fin": 83.939
+   "debut": 80.34,
+   "fin": 80.71
   },
   {
    "mot": "dormi",
-   "debut": 83.939,
-   "fin": 84.439
+   "debut": 80.7,
+   "fin": 81.05
   },
   {
    "mot": "douze",
-   "debut": 84.439,
-   "fin": 84.713
+   "debut": 81.04,
+   "fin": 81.24
   },
   {
    "mot": "heures.",
-   "debut": 84.713,
-   "fin": 84.986
+   "debut": 81.23,
+   "fin": 81.42
   },
   {
    "mot": "Dans",
-   "debut": 85.006,
-   "fin": 85.178
+   "debut": 81.55,
+   "fin": 81.74
   },
   {
    "mot": "cette",
-   "debut": 85.178,
-   "fin": 85.384
+   "debut": 81.73,
+   "fin": 81.94
   },
   {
    "mot": "ville,",
-   "debut": 85.384,
-   "fin": 85.625
+   "debut": 81.93,
+   "fin": 82.15
   },
   {
    "mot": "bâiller",
-   "debut": 85.625,
-   "fin": 85.969
+   "debut": 82.14,
+   "fin": 82.45
   },
   {
    "mot": "est",
-   "debut": 85.969,
-   "fin": 86.141
+   "debut": 82.44,
+   "fin": 82.6
   },
   {
    "mot": "interdit.",
-   "debut": 86.141,
-   "fin": 86.623
+   "debut": 82.59,
+   "fin": 83.01
   },
   {
    "mot": "Même",
-   "debut": 86.643,
-   "fin": 86.852
+   "debut": 83.23,
+   "fin": 83.46
   },
   {
    "mot": "pour",
-   "debut": 86.852,
-   "fin": 87.032
+   "debut": 83.45,
+   "fin": 83.63
   },
   {
    "mot": "lui.",
-   "debut": 87.032,
-   "fin": 87.302
+   "debut": 83.62,
+   "fin": 83.87
   }
  ],
  "phrases": [
   {
    "texte": "Dans cette ville, bâiller est interdit.",
    "debut": 0.35,
-   "fin": 1.926
+   "fin": 1.79
   },
   {
    "texte": "Un bâillement, un an de prison.",
-   "debut": 1.946,
-   "fin": 3.538
+   "debut": 1.97,
+   "fin": 3.46
   },
   {
    "texte": "La loi est votée depuis dix ans.",
-   "debut": 3.558,
-   "fin": 5.0
+   "debut": 3.57,
+   "fin": 5.03
   },
   {
    "texte": "Le maire déteste les gens fatigués.",
-   "debut": 5.02,
-   "fin": 6.922
+   "debut": 5.21,
+   "fin": 6.83
   },
   {
    "texte": "Le boulanger a bâillé à quatre heures du matin.",
-   "debut": 6.942,
-   "fin": 9.007
+   "debut": 7.01,
+   "fin": 8.93
   },
   {
    "texte": "Prison.",
-   "debut": 9.027,
-   "fin": 9.35
+   "debut": 9.03,
+   "fin": 9.44
   },
   {
    "texte": "Une maîtresse a bâillé pendant sa propre dictée.",
-   "debut": 9.37,
-   "fin": 11.599
+   "debut": 9.56,
+   "fin": 11.51
   },
   {
    "texte": "Prison.",
-   "debut": 11.619,
-   "fin": 11.949
+   "debut": 11.69,
+   "fin": 12.04
   },
   {
    "texte": "Même le chien du voisin.",
-   "debut": 11.969,
-   "fin": 13.02
+   "debut": 12.22,
+   "fin": 13.22
   },
   {
    "texte": "Un an de niche fermée.",
-   "debut": 13.04,
-   "fin": 14.15
+   "debut": 13.4,
+   "fin": 14.29
   },
   {
    "texte": "Moi, c'est Inès, neuf ans.",
-   "debut": 14.17,
-   "fin": 15.803
+   "debut": 14.31,
+   "fin": 15.9
   },
   {
    "texte": "Je dors quatre heures par nuit.",
-   "debut": 15.823,
-   "fin": 17.326
+   "debut": 16.07,
+   "fin": 17.32
   },
   {
    "texte": "Mon petit frère pleure jusqu'au matin.",
-   "debut": 17.346,
-   "fin": 18.892
+   "debut": 17.42,
+   "fin": 19.11
   },
   {
    "texte": "Un jour, papi m'a donné un conseil.",
-   "debut": 18.912,
-   "fin": 20.833
+   "debut": 19.13,
+   "fin": 20.93
   },
   {
    "texte": "Si un bâillement arrive, pense à un citron.",
-   "debut": 20.853,
-   "fin": 23.043
+   "debut": 21.11,
+   "fin": 22.95
   },
   {
    "texte": "Le citron, ça ferme la bouche.",
-   "debut": 23.063,
-   "fin": 24.985
+   "debut": 23.11,
+   "fin": 24.73
   },
   {
    "texte": "Papi a bâillé à son anniversaire.",
-   "debut": 25.005,
-   "fin": 26.767
+   "debut": 24.83,
+   "fin": 26.43
   },
   {
    "texte": "Trois ans de prison.",
-   "debut": 26.787,
-   "fin": 27.596
+   "debut": 26.5,
+   "fin": 27.3
   },
   {
    "texte": "Lundi, le maire annonce un discours de trois heures.",
-   "debut": 27.616,
-   "fin": 30.427
+   "debut": 27.36,
+   "fin": 29.61
   },
   {
    "texte": "Présence obligatoire. Deux mille personnes sur la place.",
-   "debut": 30.447,
-   "fin": 33.227
+   "debut": 29.79,
+   "fin": 32.33
   },
   {
    "texte": "Et il y a Brutus.",
-   "debut": 33.247,
-   "fin": 34.235
+   "debut": 32.43,
+   "fin": 33.26
   },
   {
    "texte": "Brutus compte les bâillements. Il adore son travail.",
-   "debut": 34.255,
-   "fin": 36.653
+   "debut": 33.28,
+   "fin": 35.65
   },
   {
    "texte": "L'an dernier, il a arrêté quarante-deux personnes. Record.",
-   "debut": 36.673,
-   "fin": 39.933
+   "debut": 35.75,
+   "fin": 38.21
   },
   {
    "texte": "Première heure. Je pense au citron.",
-   "debut": 39.953,
-   "fin": 41.859
+   "debut": 38.39,
+   "fin": 40.08
   },
   {
    "texte": "Ça marche.",
-   "debut": 41.879,
-   "fin": 42.598
+   "debut": 40.18,
+   "fin": 40.62
   },
   {
    "texte": "Deuxième heure. Un monsieur bâille au premier rang.",
-   "debut": 42.618,
-   "fin": 44.941
+   "debut": 40.8,
+   "fin": 42.71
   },
   {
    "texte": "Brutus le plaque en deux secondes.",
-   "debut": 44.961,
-   "fin": 46.624
+   "debut": 42.84,
+   "fin": 44.34
   },
   {
    "texte": "Compteur : sept arrestations.",
-   "debut": 46.644,
-   "fin": 47.762
+   "debut": 44.52,
+   "fin": 45.61
   },
   {
    "texte": "Autour de moi, tout le monde se pince les joues.",
-   "debut": 47.782,
-   "fin": 49.907
+   "debut": 45.79,
+   "fin": 47.81
   },
   {
    "texte": "Troisième heure. Mes yeux se ferment tout seuls.",
-   "debut": 49.927,
-   "fin": 52.256
+   "debut": 47.91,
+   "fin": 49.83
   },
   {
    "texte": "Le maire parle de la taxe sur les oreillers.",
-   "debut": 52.276,
-   "fin": 54.316
+   "debut": 50.01,
+   "fin": 51.85
   },
   {
    "texte": "Il reste dix minutes. Ma bouche s'ouvre toute seule.",
-   "debut": 54.336,
-   "fin": 56.563
+   "debut": 52.03,
+   "fin": 54.41
   },
   {
    "texte": "Le bâillement monte. Citron. Citron. Citron.",
-   "debut": 56.583,
-   "fin": 59.288
+   "debut": 54.51,
+   "fin": 57.16
   },
   {
    "texte": "Brutus me fixe. Il sort ses menottes.",
-   "debut": 59.308,
-   "fin": 61.435
+   "debut": 57.34,
+   "fin": 59.26
   },
   {
    "texte": "Et soudain, un énorme bâillement dans les haut-parleurs.",
-   "debut": 61.455,
-   "fin": 63.977
+   "debut": 59.44,
+   "fin": 61.66
   },
   {
    "texte": "Deux mille têtes se tournent.",
-   "debut": 63.997,
-   "fin": 65.168
+   "debut": 61.84,
+   "fin": 62.96
   },
   {
    "texte": "Ce n'est pas moi.",
-   "debut": 65.188,
-   "fin": 65.873
+   "debut": 63.06,
+   "fin": 63.72
   },
   {
    "texte": "C'est le maire. Au micro.",
-   "debut": 65.893,
-   "fin": 67.365
+   "debut": 63.88,
+   "fin": 65.24
   },
   {
    "texte": "Son propre discours l'a endormi.",
-   "debut": 67.385,
-   "fin": 69.21
+   "debut": 65.35,
+   "fin": 66.91
   },
   {
    "texte": "Il ronflait presque.",
-   "debut": 69.23,
-   "fin": 70.109
+   "debut": 67.09,
+   "fin": 67.84
   },
   {
    "texte": "Brutus regarde ses menottes. Puis le maire.",
-   "debut": 70.129,
-   "fin": 72.608
+   "debut": 67.86,
+   "fin": 70.06
   },
   {
    "texte": "Puis ses menottes.",
-   "debut": 72.628,
-   "fin": 73.385
+   "debut": 70.24,
+   "fin": 70.94
   },
   {
    "texte": "Clic. Un an de prison.",
-   "debut": 73.405,
-   "fin": 74.727
+   "debut": 71.04,
+   "fin": 72.31
   },
   {
    "texte": "Brutus a battu son record.",
-   "debut": 74.747,
-   "fin": 76.277
+   "debut": 72.48,
+   "fin": 73.76
   },
   {
    "texte": "Le lendemain, papi est sorti de prison.",
-   "debut": 76.297,
-   "fin": 78.697
+   "debut": 73.78,
+   "fin": 75.62
   },
   {
    "texte": "Le maire a pris sa cellule.",
-   "debut": 78.717,
-   "fin": 80.053
+   "debut": 75.8,
+   "fin": 76.98
   },
   {
    "texte": "Sur le lit, papi lui a laissé un cadeau.",
-   "debut": 80.073,
-   "fin": 82.399
+   "debut": 77.0,
+   "fin": 78.91
   },
   {
    "texte": "Un citron.",
-   "debut": 82.419,
-   "fin": 82.918
+   "debut": 79.01,
+   "fin": 79.6
   },
   {
    "texte": "Ce soir-là, j'ai dormi douze heures.",
-   "debut": 82.938,
-   "fin": 84.986
+   "debut": 79.78,
+   "fin": 81.45
   },
   {
    "texte": "Dans cette ville, bâiller est interdit.",
-   "debut": 85.006,
-   "fin": 86.623
+   "debut": 81.55,
+   "fin": 83.05
   },
   {
    "texte": "Même pour lui.",
-   "debut": 86.643,
-   "fin": 87.302
+   "debut": 83.23,
+   "fin": 83.94
   }
  ]
 }
