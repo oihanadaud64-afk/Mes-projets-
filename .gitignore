@@ -2,3 +2,7 @@
 scenar/
 node_modules/
 .env
+dans-cette-ville/episodes/*/video_seule.mp4
+dans-cette-ville/episodes/*/mix_brut.wav
+dans-cette-ville/episodes/*/apercu_*.jpg
+__pycache__/

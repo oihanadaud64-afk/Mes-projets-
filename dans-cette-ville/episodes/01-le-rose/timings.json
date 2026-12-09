@@ -1,0 +1,557 @@
+{
+ "duree": 28.533,
+ "mots": [
+  {
+   "mot": "Dans",
+   "debut": 0.35,
+   "fin": 0.511
+  },
+  {
+   "mot": "cette",
+   "debut": 0.511,
+   "fin": 0.705
+  },
+  {
+   "mot": "ville,",
+   "debut": 0.705,
+   "fin": 0.931
+  },
+  {
+   "mot": "porter",
+   "debut": 0.931,
+   "fin": 1.286
+  },
+  {
+   "mot": "du",
+   "debut": 1.286,
+   "fin": 1.447
+  },
+  {
+   "mot": "rose",
+   "debut": 1.447,
+   "fin": 1.673
+  },
+  {
+   "mot": "est",
+   "debut": 1.673,
+   "fin": 1.834
+  },
+  {
+   "mot": "interdit.",
+   "debut": 1.834,
+   "fin": 2.286
+  },
+  {
+   "mot": "Mardi,",
+   "debut": 2.306,
+   "fin": 2.724
+  },
+  {
+   "mot": "une",
+   "debut": 2.724,
+   "fin": 2.914
+  },
+  {
+   "mot": "mamie",
+   "debut": 2.914,
+   "fin": 3.293
+  },
+  {
+   "mot": "portait",
+   "debut": 3.293,
+   "fin": 3.711
+  },
+  {
+   "mot": "des",
+   "debut": 3.711,
+   "fin": 3.901
+  },
+  {
+   "mot": "chaussettes",
+   "debut": 3.901,
+   "fin": 4.318
+  },
+  {
+   "mot": "roses.",
+   "debut": 4.318,
+   "fin": 4.584
+  },
+  {
+   "mot": "Menottes.",
+   "debut": 4.604,
+   "fin": 5.044
+  },
+  {
+   "mot": "Prison.",
+   "debut": 5.044,
+   "fin": 5.485
+  },
+  {
+   "mot": "Elle",
+   "debut": 5.485,
+   "fin": 5.685
+  },
+  {
+   "mot": "avait",
+   "debut": 5.685,
+   "fin": 6.045
+  },
+  {
+   "mot": "quatre-vingt-douze",
+   "debut": 6.045,
+   "fin": 6.846
+  },
+  {
+   "mot": "ans.",
+   "debut": 6.846,
+   "fin": 7.046
+  },
+  {
+   "mot": "Moi,",
+   "debut": 7.066,
+   "fin": 7.412
+  },
+  {
+   "mot": "c'est",
+   "debut": 7.412,
+   "fin": 7.659
+  },
+  {
+   "mot": "Léo,",
+   "debut": 7.659,
+   "fin": 8.104
+  },
+  {
+   "mot": "dix",
+   "debut": 8.104,
+   "fin": 8.401
+  },
+  {
+   "mot": "ans.",
+   "debut": 8.401,
+   "fin": 8.648
+  },
+  {
+   "mot": "Hier,",
+   "debut": 8.668,
+   "fin": 8.925
+  },
+  {
+   "mot": "ma",
+   "debut": 8.925,
+   "fin": 9.109
+  },
+  {
+   "mot": "mère",
+   "debut": 9.109,
+   "fin": 9.366
+  },
+  {
+   "mot": "a",
+   "debut": 9.366,
+   "fin": 9.513
+  },
+  {
+   "mot": "lavé",
+   "debut": 9.513,
+   "fin": 9.88
+  },
+  {
+   "mot": "mon",
+   "debut": 9.88,
+   "fin": 10.063
+  },
+  {
+   "mot": "t-shirt",
+   "debut": 10.063,
+   "fin": 10.504
+  },
+  {
+   "mot": "avec",
+   "debut": 10.504,
+   "fin": 10.871
+  },
+  {
+   "mot": "ses",
+   "debut": 10.871,
+   "fin": 11.055
+  },
+  {
+   "mot": "chaussettes",
+   "debut": 11.055,
+   "fin": 11.459
+  },
+  {
+   "mot": "rouges.",
+   "debut": 11.459,
+   "fin": 11.716
+  },
+  {
+   "mot": "Ce",
+   "debut": 11.736,
+   "fin": 11.93
+  },
+  {
+   "mot": "matin,",
+   "debut": 11.93,
+   "fin": 12.317
+  },
+  {
+   "mot": "il",
+   "debut": 12.317,
+   "fin": 12.511
+  },
+  {
+   "mot": "est",
+   "debut": 12.511,
+   "fin": 12.666
+  },
+  {
+   "mot": "sorti",
+   "debut": 12.666,
+   "fin": 13.092
+  },
+  {
+   "mot": "tout",
+   "debut": 13.092,
+   "fin": 13.286
+  },
+  {
+   "mot": "rose.",
+   "debut": 13.286,
+   "fin": 13.557
+  },
+  {
+   "mot": "Douze",
+   "debut": 13.577,
+   "fin": 13.844
+  },
+  {
+   "mot": "secondes",
+   "debut": 13.844,
+   "fin": 14.263
+  },
+  {
+   "mot": "dehors.",
+   "debut": 14.263,
+   "fin": 14.645
+  },
+  {
+   "mot": "Trois",
+   "debut": 14.645,
+   "fin": 14.95
+  },
+  {
+   "mot": "policiers",
+   "debut": 14.95,
+   "fin": 15.522
+  },
+  {
+   "mot": "me",
+   "debut": 15.522,
+   "fin": 15.712
+  },
+  {
+   "mot": "plaquent.",
+   "debut": 15.712,
+   "fin": 16.017
+  },
+  {
+   "mot": "Au",
+   "debut": 16.037,
+   "fin": 16.18
+  },
+  {
+   "mot": "tribunal,",
+   "debut": 16.18,
+   "fin": 16.75
+  },
+  {
+   "mot": "le",
+   "debut": 16.75,
+   "fin": 16.928
+  },
+  {
+   "mot": "juge",
+   "debut": 16.928,
+   "fin": 17.177
+  },
+  {
+   "mot": "réclame",
+   "debut": 17.177,
+   "fin": 17.605
+  },
+  {
+   "mot": "dix",
+   "debut": 17.605,
+   "fin": 17.818
+  },
+  {
+   "mot": "ans",
+   "debut": 17.818,
+   "fin": 17.997
+  },
+  {
+   "mot": "de",
+   "debut": 17.997,
+   "fin": 18.175
+  },
+  {
+   "mot": "prison.",
+   "debut": 18.175,
+   "fin": 18.566
+  },
+  {
+   "mot": "Soudain,",
+   "debut": 18.586,
+   "fin": 18.922
+  },
+  {
+   "mot": "un",
+   "debut": 18.922,
+   "fin": 19.056
+  },
+  {
+   "mot": "coup",
+   "debut": 19.056,
+   "fin": 19.223
+  },
+  {
+   "mot": "de",
+   "debut": 19.223,
+   "fin": 19.391
+  },
+  {
+   "mot": "vent.",
+   "debut": 19.391,
+   "fin": 19.592
+  },
+  {
+   "mot": "Le",
+   "debut": 19.612,
+   "fin": 19.789
+  },
+  {
+   "mot": "pantalon",
+   "debut": 19.789,
+   "fin": 20.283
+  },
+  {
+   "mot": "du",
+   "debut": 20.283,
+   "fin": 20.459
+  },
+  {
+   "mot": "maire",
+   "debut": 20.459,
+   "fin": 20.706
+  },
+  {
+   "mot": "tombe.",
+   "debut": 20.706,
+   "fin": 20.954
+  },
+  {
+   "mot": "Dessous ?",
+   "debut": 20.974,
+   "fin": 21.497
+  },
+  {
+   "mot": "Un",
+   "debut": 21.497,
+   "fin": 21.706
+  },
+  {
+   "mot": "slip",
+   "debut": 21.706,
+   "fin": 22.125
+  },
+  {
+   "mot": "rose.",
+   "debut": 22.125,
+   "fin": 22.492
+  },
+  {
+   "mot": "À",
+   "debut": 22.492,
+   "fin": 22.701
+  },
+  {
+   "mot": "petits",
+   "debut": 22.701,
+   "fin": 23.172
+  },
+  {
+   "mot": "cœurs.",
+   "debut": 23.172,
+   "fin": 23.538
+  },
+  {
+   "mot": "Ce",
+   "debut": 23.558,
+   "fin": 23.754
+  },
+  {
+   "mot": "soir-là,",
+   "debut": 23.754,
+   "fin": 24.224
+  },
+  {
+   "mot": "le",
+   "debut": 24.224,
+   "fin": 24.42
+  },
+  {
+   "mot": "maire",
+   "debut": 24.42,
+   "fin": 24.694
+  },
+  {
+   "mot": "a",
+   "debut": 24.694,
+   "fin": 24.851
+  },
+  {
+   "mot": "dormi",
+   "debut": 24.851,
+   "fin": 25.282
+  },
+  {
+   "mot": "en",
+   "debut": 25.282,
+   "fin": 25.439
+  },
+  {
+   "mot": "prison.",
+   "debut": 25.439,
+   "fin": 25.87
+  },
+  {
+   "mot": "Dans",
+   "debut": 25.89,
+   "fin": 26.048
+  },
+  {
+   "mot": "cette",
+   "debut": 26.048,
+   "fin": 26.237
+  },
+  {
+   "mot": "ville,",
+   "debut": 26.237,
+   "fin": 26.458
+  },
+  {
+   "mot": "porter",
+   "debut": 26.458,
+   "fin": 26.806
+  },
+  {
+   "mot": "du",
+   "debut": 26.806,
+   "fin": 26.964
+  },
+  {
+   "mot": "rose",
+   "debut": 26.964,
+   "fin": 27.185
+  },
+  {
+   "mot": "est",
+   "debut": 27.185,
+   "fin": 27.343
+  },
+  {
+   "mot": "interdit.",
+   "debut": 27.343,
+   "fin": 27.785
+  },
+  {
+   "mot": "Même",
+   "debut": 27.805,
+   "fin": 28.031
+  },
+  {
+   "mot": "pour",
+   "debut": 28.031,
+   "fin": 28.224
+  },
+  {
+   "mot": "lui.",
+   "debut": 28.224,
+   "fin": 28.513
+  }
+ ],
+ "phrases": [
+  {
+   "texte": "Dans cette ville, porter du rose est interdit.",
+   "debut": 0.35,
+   "fin": 2.286
+  },
+  {
+   "texte": "Mardi, une mamie portait des chaussettes roses.",
+   "debut": 2.306,
+   "fin": 4.584
+  },
+  {
+   "texte": "Menottes. Prison. Elle avait quatre-vingt-douze ans.",
+   "debut": 4.604,
+   "fin": 7.046
+  },
+  {
+   "texte": "Moi, c'est Léo, dix ans.",
+   "debut": 7.066,
+   "fin": 8.648
+  },
+  {
+   "texte": "Hier, ma mère a lavé mon t-shirt avec ses chaussettes rouges.",
+   "debut": 8.668,
+   "fin": 11.716
+  },
+  {
+   "texte": "Ce matin, il est sorti tout rose.",
+   "debut": 11.736,
+   "fin": 13.557
+  },
+  {
+   "texte": "Douze secondes dehors. Trois policiers me plaquent.",
+   "debut": 13.577,
+   "fin": 16.017
+  },
+  {
+   "texte": "Au tribunal, le juge réclame dix ans de prison.",
+   "debut": 16.037,
+   "fin": 18.566
+  },
+  {
+   "texte": "Soudain, un coup de vent.",
+   "debut": 18.586,
+   "fin": 19.592
+  },
+  {
+   "texte": "Le pantalon du maire tombe.",
+   "debut": 19.612,
+   "fin": 20.954
+  },
+  {
+   "texte": "Dessous ? Un slip rose. À petits cœurs.",
+   "debut": 20.974,
+   "fin": 23.538
+  },
+  {
+   "texte": "Ce soir-là, le maire a dormi en prison.",
+   "debut": 23.558,
+   "fin": 25.87
+  },
+  {
+   "texte": "Dans cette ville, porter du rose est interdit.",
+   "debut": 25.89,
+   "fin": 27.785
+  },
+  {
+   "texte": "Même pour lui.",
+   "debut": 27.805,
+   "fin": 28.513
+  }
+ ]
+}
