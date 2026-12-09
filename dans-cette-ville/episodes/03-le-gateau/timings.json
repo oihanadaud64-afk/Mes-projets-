@@ -1,0 +1,1668 @@
+{
+ "duree": 88.21,
+ "mots": [
+  {
+   "mot": "Dans",
+   "debut": 0.36,
+   "fin": 0.55
+  },
+  {
+   "mot": "cette",
+   "debut": 0.54,
+   "fin": 0.81
+  },
+  {
+   "mot": "ville,",
+   "debut": 0.8,
+   "fin": 1.07
+  },
+  {
+   "mot": "construite",
+   "debut": 1.06,
+   "fin": 1.68
+  },
+  {
+   "mot": "sur",
+   "debut": 1.67,
+   "fin": 1.84
+  },
+  {
+   "mot": "un",
+   "debut": 1.83,
+   "fin": 1.99
+  },
+  {
+   "mot": "gâteau",
+   "debut": 1.98,
+   "fin": 2.36
+  },
+  {
+   "mot": "géant,",
+   "debut": 2.35,
+   "fin": 2.84
+  },
+  {
+   "mot": "le",
+   "debut": 2.83,
+   "fin": 2.97
+  },
+  {
+   "mot": "feu",
+   "debut": 2.96,
+   "fin": 3.21
+  },
+  {
+   "mot": "est",
+   "debut": 3.2,
+   "fin": 3.46
+  },
+  {
+   "mot": "interdit.",
+   "debut": 3.45,
+   "fin": 3.84
+  },
+  {
+   "mot": "Une",
+   "debut": 4.06,
+   "fin": 4.23
+  },
+  {
+   "mot": "seule",
+   "debut": 4.22,
+   "fin": 4.47
+  },
+  {
+   "mot": "flamme,",
+   "debut": 4.46,
+   "fin": 4.7
+  },
+  {
+   "mot": "et",
+   "debut": 4.69,
+   "fin": 4.99
+  },
+  {
+   "mot": "toute",
+   "debut": 4.98,
+   "fin": 5.34
+  },
+  {
+   "mot": "la",
+   "debut": 5.33,
+   "fin": 5.45
+  },
+  {
+   "mot": "ville",
+   "debut": 5.44,
+   "fin": 5.65
+  },
+  {
+   "mot": "fond.",
+   "debut": 5.64,
+   "fin": 5.8
+  },
+  {
+   "mot": "Ici,",
+   "debut": 6.01,
+   "fin": 6.22
+  },
+  {
+   "mot": "les",
+   "debut": 6.21,
+   "fin": 6.37
+  },
+  {
+   "mot": "maisons",
+   "debut": 6.36,
+   "fin": 6.93
+  },
+  {
+   "mot": "sont",
+   "debut": 6.92,
+   "fin": 7.12
+  },
+  {
+   "mot": "en",
+   "debut": 7.11,
+   "fin": 7.25
+  },
+  {
+   "mot": "pâte",
+   "debut": 7.24,
+   "fin": 7.51
+  },
+  {
+   "mot": "d'amande.",
+   "debut": 7.5,
+   "fin": 7.86
+  },
+  {
+   "mot": "Les",
+   "debut": 8.07,
+   "fin": 8.23
+  },
+  {
+   "mot": "rues",
+   "debut": 8.22,
+   "fin": 8.46
+  },
+  {
+   "mot": "sont",
+   "debut": 8.45,
+   "fin": 8.64
+  },
+  {
+   "mot": "en",
+   "debut": 8.63,
+   "fin": 8.77
+  },
+  {
+   "mot": "chocolat.",
+   "debut": 8.76,
+   "fin": 9.16
+  },
+  {
+   "mot": "Et",
+   "debut": 9.38,
+   "fin": 9.5
+  },
+  {
+   "mot": "les",
+   "debut": 9.49,
+   "fin": 9.65
+  },
+  {
+   "mot": "trottoirs",
+   "debut": 9.64,
+   "fin": 10.03
+  },
+  {
+   "mot": "collent",
+   "debut": 10.02,
+   "fin": 10.35
+  },
+  {
+   "mot": "un",
+   "debut": 10.34,
+   "fin": 10.47
+  },
+  {
+   "mot": "peu.",
+   "debut": 10.46,
+   "fin": 10.65
+  },
+  {
+   "mot": "Le",
+   "debut": 10.85,
+   "fin": 10.97
+  },
+  {
+   "mot": "boulanger",
+   "debut": 10.96,
+   "fin": 11.41
+  },
+  {
+   "mot": "cuit",
+   "debut": 11.4,
+   "fin": 11.62
+  },
+  {
+   "mot": "son",
+   "debut": 11.61,
+   "fin": 11.77
+  },
+  {
+   "mot": "pain",
+   "debut": 11.76,
+   "fin": 11.98
+  },
+  {
+   "mot": "au",
+   "debut": 11.97,
+   "fin": 12.13
+  },
+  {
+   "mot": "soleil.",
+   "debut": 12.12,
+   "fin": 12.43
+  },
+  {
+   "mot": "Trois",
+   "debut": 12.65,
+   "fin": 12.88
+  },
+  {
+   "mot": "jours",
+   "debut": 12.87,
+   "fin": 13.11
+  },
+  {
+   "mot": "par",
+   "debut": 13.1,
+   "fin": 13.25
+  },
+  {
+   "mot": "baguette.",
+   "debut": 13.24,
+   "fin": 13.65
+  },
+  {
+   "mot": "Celui",
+   "debut": 13.86,
+   "fin": 14.12
+  },
+  {
+   "mot": "qui",
+   "debut": 14.11,
+   "fin": 14.3
+  },
+  {
+   "mot": "craque",
+   "debut": 14.29,
+   "fin": 14.59
+  },
+  {
+   "mot": "une",
+   "debut": 14.58,
+   "fin": 14.76
+  },
+  {
+   "mot": "allumette",
+   "debut": 14.75,
+   "fin": 15.27
+  },
+  {
+   "mot": "part",
+   "debut": 15.26,
+   "fin": 15.43
+  },
+  {
+   "mot": "en",
+   "debut": 15.42,
+   "fin": 15.54
+  },
+  {
+   "mot": "exil.",
+   "debut": 15.53,
+   "fin": 15.73
+  },
+  {
+   "mot": "Dans",
+   "debut": 15.95,
+   "fin": 16.18
+  },
+  {
+   "mot": "un",
+   "debut": 16.17,
+   "fin": 16.33
+  },
+  {
+   "mot": "frigo.",
+   "debut": 16.32,
+   "fin": 16.64
+  },
+  {
+   "mot": "Moi,",
+   "debut": 16.83,
+   "fin": 17.06
+  },
+  {
+   "mot": "c'est",
+   "debut": 17.05,
+   "fin": 17.39
+  },
+  {
+   "mot": "Noé,",
+   "debut": 17.38,
+   "fin": 17.61
+  },
+  {
+   "mot": "onze",
+   "debut": 17.6,
+   "fin": 18.04
+  },
+  {
+   "mot": "ans.",
+   "debut": 18.03,
+   "fin": 18.21
+  },
+  {
+   "mot": "Demain,",
+   "debut": 18.43,
+   "fin": 18.75
+  },
+  {
+   "mot": "c'est",
+   "debut": 18.74,
+   "fin": 19.01
+  },
+  {
+   "mot": "mon",
+   "debut": 19.0,
+   "fin": 19.16
+  },
+  {
+   "mot": "anniversaire.",
+   "debut": 19.15,
+   "fin": 19.76
+  },
+  {
+   "mot": "Et",
+   "debut": 20.01,
+   "fin": 20.14
+  },
+  {
+   "mot": "je",
+   "debut": 20.13,
+   "fin": 20.26
+  },
+  {
+   "mot": "n'ai",
+   "debut": 20.25,
+   "fin": 20.46
+  },
+  {
+   "mot": "jamais",
+   "debut": 20.45,
+   "fin": 20.77
+  },
+  {
+   "mot": "soufflé",
+   "debut": 20.76,
+   "fin": 21.12
+  },
+  {
+   "mot": "une",
+   "debut": 21.11,
+   "fin": 21.39
+  },
+  {
+   "mot": "seule",
+   "debut": 21.38,
+   "fin": 21.68
+  },
+  {
+   "mot": "bougie.",
+   "debut": 21.67,
+   "fin": 22.03
+  },
+  {
+   "mot": "Mamie",
+   "debut": 22.25,
+   "fin": 22.54
+  },
+  {
+   "mot": "m'a",
+   "debut": 22.53,
+   "fin": 22.67
+  },
+  {
+   "mot": "dit",
+   "debut": 22.66,
+   "fin": 22.82
+  },
+  {
+   "mot": "un",
+   "debut": 22.81,
+   "fin": 22.94
+  },
+  {
+   "mot": "jour",
+   "debut": 22.93,
+   "fin": 23.16
+  },
+  {
+   "mot": ":",
+   "debut": 23.15,
+   "fin": 23.18
+  },
+  {
+   "mot": "un",
+   "debut": 23.4,
+   "fin": 23.52
+  },
+  {
+   "mot": "vœu",
+   "debut": 23.51,
+   "fin": 23.71
+  },
+  {
+   "mot": "sans",
+   "debut": 23.7,
+   "fin": 23.88
+  },
+  {
+   "mot": "bougie,",
+   "debut": 23.87,
+   "fin": 24.22
+  },
+  {
+   "mot": "ça",
+   "debut": 24.21,
+   "fin": 24.42
+  },
+  {
+   "mot": "marche",
+   "debut": 24.41,
+   "fin": 24.69
+  },
+  {
+   "mot": "aussi.",
+   "debut": 24.68,
+   "fin": 24.97
+  },
+  {
+   "mot": "Il",
+   "debut": 25.24,
+   "fin": 25.39
+  },
+  {
+   "mot": "faut",
+   "debut": 25.38,
+   "fin": 25.64
+  },
+  {
+   "mot": "juste",
+   "debut": 25.63,
+   "fin": 25.92
+  },
+  {
+   "mot": "le",
+   "debut": 25.91,
+   "fin": 26.06
+  },
+  {
+   "mot": "dire",
+   "debut": 26.05,
+   "fin": 26.37
+  },
+  {
+   "mot": "très",
+   "debut": 26.36,
+   "fin": 26.57
+  },
+  {
+   "mot": "fort.",
+   "debut": 26.56,
+   "fin": 26.77
+  },
+  {
+   "mot": "Tout",
+   "debut": 26.98,
+   "fin": 27.3
+  },
+  {
+   "mot": "en",
+   "debut": 27.29,
+   "fin": 27.46
+  },
+  {
+   "mot": "haut",
+   "debut": 27.45,
+   "fin": 27.76
+  },
+  {
+   "mot": "du",
+   "debut": 27.75,
+   "fin": 28.07
+  },
+  {
+   "mot": "gâteau,",
+   "debut": 28.06,
+   "fin": 28.56
+  },
+  {
+   "mot": "il",
+   "debut": 28.55,
+   "fin": 28.97
+  },
+  {
+   "mot": "y",
+   "debut": 28.96,
+   "fin": 29.1
+  },
+  {
+   "mot": "a",
+   "debut": 29.09,
+   "fin": 29.23
+  },
+  {
+   "mot": "la",
+   "debut": 29.22,
+   "fin": 29.4
+  },
+  {
+   "mot": "cerise.",
+   "debut": 29.39,
+   "fin": 29.83
+  },
+  {
+   "mot": "C'est",
+   "debut": 30.04,
+   "fin": 30.25
+  },
+  {
+   "mot": "la",
+   "debut": 30.24,
+   "fin": 30.39
+  },
+  {
+   "mot": "maison",
+   "debut": 30.38,
+   "fin": 30.76
+  },
+  {
+   "mot": "du",
+   "debut": 30.75,
+   "fin": 30.9
+  },
+  {
+   "mot": "maire.",
+   "debut": 30.89,
+   "fin": 31.23
+  },
+  {
+   "mot": "Personne",
+   "debut": 31.43,
+   "fin": 31.81
+  },
+  {
+   "mot": "n'a",
+   "debut": 31.8,
+   "fin": 32.1
+  },
+  {
+   "mot": "le",
+   "debut": 32.09,
+   "fin": 32.23
+  },
+  {
+   "mot": "droit",
+   "debut": 32.22,
+   "fin": 32.47
+  },
+  {
+   "mot": "d'y",
+   "debut": 32.46,
+   "fin": 32.6
+  },
+  {
+   "mot": "monter.",
+   "debut": 32.59,
+   "fin": 32.87
+  },
+  {
+   "mot": "Lundi,",
+   "debut": 33.12,
+   "fin": 33.28
+  },
+  {
+   "mot": "la",
+   "debut": 33.27,
+   "fin": 33.35
+  },
+  {
+   "mot": "chaleur",
+   "debut": 33.34,
+   "fin": 33.56
+  },
+  {
+   "mot": "arrive.",
+   "debut": 33.55,
+   "fin": 33.75
+  },
+  {
+   "mot": "Trente",
+   "debut": 33.99,
+   "fin": 34.21
+  },
+  {
+   "mot": "degrés.",
+   "debut": 34.2,
+   "fin": 34.42
+  },
+  {
+   "mot": "Mardi,",
+   "debut": 34.63,
+   "fin": 34.85
+  },
+  {
+   "mot": "trente-cinq.",
+   "debut": 34.84,
+   "fin": 35.23
+  },
+  {
+   "mot": "Les",
+   "debut": 35.5,
+   "fin": 35.63
+  },
+  {
+   "mot": "trottoirs",
+   "debut": 35.62,
+   "fin": 35.97
+  },
+  {
+   "mot": "commencent",
+   "debut": 35.96,
+   "fin": 36.34
+  },
+  {
+   "mot": "à",
+   "debut": 36.33,
+   "fin": 36.44
+  },
+  {
+   "mot": "couler.",
+   "debut": 36.43,
+   "fin": 36.7
+  },
+  {
+   "mot": "Le",
+   "debut": 36.93,
+   "fin": 37.08
+  },
+  {
+   "mot": "chef",
+   "debut": 37.07,
+   "fin": 37.28
+  },
+  {
+   "mot": "des",
+   "debut": 37.27,
+   "fin": 37.46
+  },
+  {
+   "mot": "pompiers,",
+   "debut": 37.45,
+   "fin": 37.99
+  },
+  {
+   "mot": "Brutus,",
+   "debut": 37.98,
+   "fin": 38.3
+  },
+  {
+   "mot": "cherche",
+   "debut": 38.29,
+   "fin": 38.73
+  },
+  {
+   "mot": "le",
+   "debut": 38.72,
+   "fin": 38.87
+  },
+  {
+   "mot": "coupable.",
+   "debut": 38.86,
+   "fin": 39.37
+  },
+  {
+   "mot": "Il",
+   "debut": 39.59,
+   "fin": 39.73
+  },
+  {
+   "mot": "renifle",
+   "debut": 39.72,
+   "fin": 40.09
+  },
+  {
+   "mot": "chaque",
+   "debut": 40.08,
+   "fin": 40.43
+  },
+  {
+   "mot": "cheminée.",
+   "debut": 40.42,
+   "fin": 40.87
+  },
+  {
+   "mot": "Il",
+   "debut": 41.07,
+   "fin": 41.21
+  },
+  {
+   "mot": "a",
+   "debut": 41.2,
+   "fin": 41.31
+  },
+  {
+   "mot": "arrêté",
+   "debut": 41.31,
+   "fin": 41.66
+  },
+  {
+   "mot": "douze",
+   "debut": 41.65,
+   "fin": 41.97
+  },
+  {
+   "mot": "suspects.",
+   "debut": 41.97,
+   "fin": 42.38
+  },
+  {
+   "mot": "Un",
+   "debut": 42.58,
+   "fin": 42.74
+  },
+  {
+   "mot": "papi",
+   "debut": 42.73,
+   "fin": 42.96
+  },
+  {
+   "mot": "avec",
+   "debut": 42.95,
+   "fin": 43.18
+  },
+  {
+   "mot": "une",
+   "debut": 43.17,
+   "fin": 43.37
+  },
+  {
+   "mot": "loupe.",
+   "debut": 43.36,
+   "fin": 43.68
+  },
+  {
+   "mot": "Un",
+   "debut": 43.89,
+   "fin": 44.0
+  },
+  {
+   "mot": "chat",
+   "debut": 43.99,
+   "fin": 44.16
+  },
+  {
+   "mot": "qui",
+   "debut": 44.15,
+   "fin": 44.34
+  },
+  {
+   "mot": "avait",
+   "debut": 44.33,
+   "fin": 44.6
+  },
+  {
+   "mot": "chaud.",
+   "debut": 44.59,
+   "fin": 44.81
+  },
+  {
+   "mot": "Un",
+   "debut": 45.04,
+   "fin": 45.19
+  },
+  {
+   "mot": "radiateur.",
+   "debut": 45.18,
+   "fin": 45.75
+  },
+  {
+   "mot": "Mercredi,",
+   "debut": 45.97,
+   "fin": 46.42
+  },
+  {
+   "mot": "quarante",
+   "debut": 46.41,
+   "fin": 47.13
+  },
+  {
+   "mot": "degrés.",
+   "debut": 47.12,
+   "fin": 47.45
+  },
+  {
+   "mot": "Mon",
+   "debut": 47.65,
+   "fin": 47.81
+  },
+  {
+   "mot": "école",
+   "debut": 47.8,
+   "fin": 48.11
+  },
+  {
+   "mot": "glisse",
+   "debut": 48.1,
+   "fin": 48.39
+  },
+  {
+   "mot": "de",
+   "debut": 48.38,
+   "fin": 48.52
+  },
+  {
+   "mot": "deux",
+   "debut": 48.51,
+   "fin": 48.74
+  },
+  {
+   "mot": "mètres.",
+   "debut": 48.73,
+   "fin": 49.03
+  },
+  {
+   "mot": "Brutus",
+   "debut": 49.29,
+   "fin": 49.6
+  },
+  {
+   "mot": "débarque",
+   "debut": 49.59,
+   "fin": 50.05
+  },
+  {
+   "mot": "chez",
+   "debut": 50.04,
+   "fin": 50.24
+  },
+  {
+   "mot": "moi.",
+   "debut": 50.23,
+   "fin": 50.45
+  },
+  {
+   "mot": "Il",
+   "debut": 50.68,
+   "fin": 50.85
+  },
+  {
+   "mot": "trouve",
+   "debut": 50.84,
+   "fin": 51.23
+  },
+  {
+   "mot": "mon",
+   "debut": 51.22,
+   "fin": 51.42
+  },
+  {
+   "mot": "dessin",
+   "debut": 51.41,
+   "fin": 51.76
+  },
+  {
+   "mot": "de",
+   "debut": 51.75,
+   "fin": 51.91
+  },
+  {
+   "mot": "gâteau",
+   "debut": 51.91,
+   "fin": 52.35
+  },
+  {
+   "mot": "d'anniversaire.",
+   "debut": 52.34,
+   "fin": 53.33
+  },
+  {
+   "mot": "Avec",
+   "debut": 53.59,
+   "fin": 53.81
+  },
+  {
+   "mot": "une",
+   "debut": 53.81,
+   "fin": 54.02
+  },
+  {
+   "mot": "bougie.",
+   "debut": 54.01,
+   "fin": 54.37
+  },
+  {
+   "mot": "Préméditation,",
+   "debut": 54.58,
+   "fin": 55.36
+  },
+  {
+   "mot": "il",
+   "debut": 55.35,
+   "fin": 55.47
+  },
+  {
+   "mot": "dit.",
+   "debut": 55.46,
+   "fin": 55.6
+  },
+  {
+   "mot": "Jeudi,",
+   "debut": 55.77,
+   "fin": 56.02
+  },
+  {
+   "mot": "mon",
+   "debut": 56.01,
+   "fin": 56.14
+  },
+  {
+   "mot": "procès.",
+   "debut": 56.13,
+   "fin": 56.35
+  },
+  {
+   "mot": "Le",
+   "debut": 56.56,
+   "fin": 56.69
+  },
+  {
+   "mot": "juge",
+   "debut": 56.68,
+   "fin": 56.92
+  },
+  {
+   "mot": "transpire",
+   "debut": 56.91,
+   "fin": 57.4
+  },
+  {
+   "mot": "à",
+   "debut": 57.4,
+   "fin": 57.5
+  },
+  {
+   "mot": "grosses",
+   "debut": 57.49,
+   "fin": 57.82
+  },
+  {
+   "mot": "gouttes.",
+   "debut": 57.81,
+   "fin": 58.2
+  },
+  {
+   "mot": "Soudain,",
+   "debut": 58.4,
+   "fin": 58.79
+  },
+  {
+   "mot": "la",
+   "debut": 58.78,
+   "fin": 59.09
+  },
+  {
+   "mot": "cerise",
+   "debut": 59.08,
+   "fin": 59.41
+  },
+  {
+   "mot": "commence",
+   "debut": 59.4,
+   "fin": 59.8
+  },
+  {
+   "mot": "à",
+   "debut": 59.79,
+   "fin": 59.9
+  },
+  {
+   "mot": "pencher.",
+   "debut": 59.89,
+   "fin": 60.2
+  },
+  {
+   "mot": "Toute",
+   "debut": 60.45,
+   "fin": 60.71
+  },
+  {
+   "mot": "la",
+   "debut": 60.7,
+   "fin": 60.82
+  },
+  {
+   "mot": "ville",
+   "debut": 60.81,
+   "fin": 61.03
+  },
+  {
+   "mot": "lève",
+   "debut": 61.02,
+   "fin": 61.22
+  },
+  {
+   "mot": "la",
+   "debut": 61.21,
+   "fin": 61.36
+  },
+  {
+   "mot": "tête.",
+   "debut": 61.35,
+   "fin": 61.56
+  },
+  {
+   "mot": "De",
+   "debut": 61.82,
+   "fin": 61.98
+  },
+  {
+   "mot": "la",
+   "debut": 61.97,
+   "fin": 62.13
+  },
+  {
+   "mot": "fumée",
+   "debut": 62.12,
+   "fin": 62.48
+  },
+  {
+   "mot": "sort",
+   "debut": 62.47,
+   "fin": 62.7
+  },
+  {
+   "mot": "de",
+   "debut": 62.69,
+   "fin": 62.85
+  },
+  {
+   "mot": "la",
+   "debut": 62.84,
+   "fin": 63.0
+  },
+  {
+   "mot": "cerise.",
+   "debut": 62.99,
+   "fin": 63.38
+  },
+  {
+   "mot": "Brutus",
+   "debut": 63.59,
+   "fin": 63.89
+  },
+  {
+   "mot": "grimpe",
+   "debut": 63.88,
+   "fin": 64.19
+  },
+  {
+   "mot": "tout",
+   "debut": 64.18,
+   "fin": 64.46
+  },
+  {
+   "mot": "en",
+   "debut": 64.45,
+   "fin": 64.61
+  },
+  {
+   "mot": "haut.",
+   "debut": 64.6,
+   "fin": 64.84
+  },
+  {
+   "mot": "Il",
+   "debut": 65.04,
+   "fin": 65.19
+  },
+  {
+   "mot": "défonce",
+   "debut": 65.18,
+   "fin": 65.59
+  },
+  {
+   "mot": "la",
+   "debut": 65.58,
+   "fin": 65.77
+  },
+  {
+   "mot": "porte.",
+   "debut": 65.76,
+   "fin": 66.06
+  },
+  {
+   "mot": "Dedans,",
+   "debut": 66.28,
+   "fin": 66.66
+  },
+  {
+   "mot": "le",
+   "debut": 66.65,
+   "fin": 66.97
+  },
+  {
+   "mot": "maire.",
+   "debut": 66.96,
+   "fin": 67.36
+  },
+  {
+   "mot": "Chapeau",
+   "debut": 67.55,
+   "fin": 68.0
+  },
+  {
+   "mot": "pointu.",
+   "debut": 67.99,
+   "fin": 68.35
+  },
+  {
+   "mot": "Un",
+   "debut": 68.59,
+   "fin": 68.7
+  },
+  {
+   "mot": "gâteau",
+   "debut": 68.69,
+   "fin": 69.02
+  },
+  {
+   "mot": "dans",
+   "debut": 69.01,
+   "fin": 69.17
+  },
+  {
+   "mot": "le",
+   "debut": 69.16,
+   "fin": 69.27
+  },
+  {
+   "mot": "gâteau.",
+   "debut": 69.26,
+   "fin": 69.59
+  },
+  {
+   "mot": "Avec",
+   "debut": 69.86,
+   "fin": 70.08
+  },
+  {
+   "mot": "soixante-dix",
+   "debut": 70.07,
+   "fin": 70.6
+  },
+  {
+   "mot": "bougies",
+   "debut": 70.59,
+   "fin": 70.97
+  },
+  {
+   "mot": "allumées.",
+   "debut": 70.96,
+   "fin": 71.36
+  },
+  {
+   "mot": "C'était",
+   "debut": 71.56,
+   "fin": 71.87
+  },
+  {
+   "mot": "son",
+   "debut": 71.86,
+   "fin": 72.01
+  },
+  {
+   "mot": "anniversaire.",
+   "debut": 72.0,
+   "fin": 72.59
+  },
+  {
+   "mot": "Depuis",
+   "debut": 72.81,
+   "fin": 73.16
+  },
+  {
+   "mot": "une",
+   "debut": 73.15,
+   "fin": 73.45
+  },
+  {
+   "mot": "semaine.",
+   "debut": 73.44,
+   "fin": 73.85
+  },
+  {
+   "mot": "Brutus",
+   "debut": 74.07,
+   "fin": 74.36
+  },
+  {
+   "mot": "souffle",
+   "debut": 74.35,
+   "fin": 74.71
+  },
+  {
+   "mot": "les",
+   "debut": 74.7,
+   "fin": 74.87
+  },
+  {
+   "mot": "bougies.",
+   "debut": 74.86,
+   "fin": 75.26
+  },
+  {
+   "mot": "Une",
+   "debut": 75.52,
+   "fin": 75.75
+  },
+  {
+   "mot": "par",
+   "debut": 75.74,
+   "fin": 75.93
+  },
+  {
+   "mot": "une.",
+   "debut": 75.92,
+   "fin": 76.14
+  },
+  {
+   "mot": "Ça",
+   "debut": 76.39,
+   "fin": 76.51
+  },
+  {
+   "mot": "lui",
+   "debut": 76.5,
+   "fin": 76.68
+  },
+  {
+   "mot": "a",
+   "debut": 76.67,
+   "fin": 76.77
+  },
+  {
+   "mot": "pris",
+   "debut": 76.76,
+   "fin": 77.05
+  },
+  {
+   "mot": "quarante",
+   "debut": 77.04,
+   "fin": 77.42
+  },
+  {
+   "mot": "minutes.",
+   "debut": 77.41,
+   "fin": 77.73
+  },
+  {
+   "mot": "Le",
+   "debut": 77.96,
+   "fin": 78.09
+  },
+  {
+   "mot": "maire",
+   "debut": 78.08,
+   "fin": 78.38
+  },
+  {
+   "mot": "a",
+   "debut": 78.37,
+   "fin": 78.48
+  },
+  {
+   "mot": "pris",
+   "debut": 78.47,
+   "fin": 78.69
+  },
+  {
+   "mot": "un",
+   "debut": 78.68,
+   "fin": 78.82
+  },
+  {
+   "mot": "an.",
+   "debut": 78.81,
+   "fin": 78.94
+  },
+  {
+   "mot": "Dans",
+   "debut": 79.2,
+   "fin": 79.4
+  },
+  {
+   "mot": "le",
+   "debut": 79.39,
+   "fin": 79.54
+  },
+  {
+   "mot": "frigo.",
+   "debut": 79.53,
+   "fin": 79.83
+  },
+  {
+   "mot": "Et",
+   "debut": 80.03,
+   "fin": 80.16
+  },
+  {
+   "mot": "moi,",
+   "debut": 80.15,
+   "fin": 80.35
+  },
+  {
+   "mot": "le",
+   "debut": 80.34,
+   "fin": 80.58
+  },
+  {
+   "mot": "lendemain,",
+   "debut": 80.57,
+   "fin": 81.02
+  },
+  {
+   "mot": "j'ai",
+   "debut": 81.01,
+   "fin": 81.39
+  },
+  {
+   "mot": "fait",
+   "debut": 81.38,
+   "fin": 81.61
+  },
+  {
+   "mot": "un",
+   "debut": 81.6,
+   "fin": 81.73
+  },
+  {
+   "mot": "vœu.",
+   "debut": 81.72,
+   "fin": 81.93
+  },
+  {
+   "mot": "Très",
+   "debut": 82.12,
+   "fin": 82.43
+  },
+  {
+   "mot": "fort.",
+   "debut": 82.42,
+   "fin": 82.73
+  },
+  {
+   "mot": "Que",
+   "debut": 82.98,
+   "fin": 83.16
+  },
+  {
+   "mot": "la",
+   "debut": 83.15,
+   "fin": 83.28
+  },
+  {
+   "mot": "ville",
+   "debut": 83.27,
+   "fin": 83.5
+  },
+  {
+   "mot": "sente",
+   "debut": 83.49,
+   "fin": 83.84
+  },
+  {
+   "mot": "un",
+   "debut": 83.83,
+   "fin": 84.0
+  },
+  {
+   "mot": "peu",
+   "debut": 83.99,
+   "fin": 84.18
+  },
+  {
+   "mot": "moins",
+   "debut": 84.17,
+   "fin": 84.41
+  },
+  {
+   "mot": "le",
+   "debut": 84.4,
+   "fin": 84.52
+  },
+  {
+   "mot": "caramel",
+   "debut": 84.51,
+   "fin": 84.84
+  },
+  {
+   "mot": "brûlé.",
+   "debut": 84.83,
+   "fin": 85.06
+  },
+  {
+   "mot": "Dans",
+   "debut": 85.27,
+   "fin": 85.49
+  },
+  {
+   "mot": "cette",
+   "debut": 85.48,
+   "fin": 85.78
+  },
+  {
+   "mot": "ville,",
+   "debut": 85.77,
+   "fin": 86.26
+  },
+  {
+   "mot": "le",
+   "debut": 86.25,
+   "fin": 86.4
+  },
+  {
+   "mot": "feu",
+   "debut": 86.39,
+   "fin": 86.64
+  },
+  {
+   "mot": "est",
+   "debut": 86.63,
+   "fin": 86.88
+  },
+  {
+   "mot": "interdit.",
+   "debut": 86.87,
+   "fin": 87.31
+  },
+  {
+   "mot": "Même",
+   "debut": 87.53,
+   "fin": 87.75
+  },
+  {
+   "mot": "pour",
+   "debut": 87.74,
+   "fin": 87.98
+  },
+  {
+   "mot": "lui.",
+   "debut": 87.97,
+   "fin": 88.16
+  }
+ ],
+ "phrases": [
+  {
+   "texte": "Dans cette ville, construite sur un gâteau géant, le feu est interdit.",
+   "debut": 0.36,
+   "fin": 3.84
+  },
+  {
+   "texte": "Une seule flamme, et toute la ville fond.",
+   "debut": 4.06,
+   "fin": 5.8
+  },
+  {
+   "texte": "Ici, les maisons sont en pâte d'amande.",
+   "debut": 6.01,
+   "fin": 7.86
+  },
+  {
+   "texte": "Les rues sont en chocolat.",
+   "debut": 8.07,
+   "fin": 9.16
+  },
+  {
+   "texte": "Et les trottoirs collent un peu.",
+   "debut": 9.38,
+   "fin": 10.65
+  },
+  {
+   "texte": "Le boulanger cuit son pain au soleil. Trois jours par baguette.",
+   "debut": 10.85,
+   "fin": 13.65
+  },
+  {
+   "texte": "Celui qui craque une allumette part en exil. Dans un frigo.",
+   "debut": 13.86,
+   "fin": 16.64
+  },
+  {
+   "texte": "Moi, c'est Noé, onze ans.",
+   "debut": 16.83,
+   "fin": 18.21
+  },
+  {
+   "texte": "Demain, c'est mon anniversaire.",
+   "debut": 18.43,
+   "fin": 19.76
+  },
+  {
+   "texte": "Et je n'ai jamais soufflé une seule bougie.",
+   "debut": 20.01,
+   "fin": 22.03
+  },
+  {
+   "texte": "Mamie m'a dit un jour : un vœu sans bougie, ça marche aussi.",
+   "debut": 22.25,
+   "fin": 24.97
+  },
+  {
+   "texte": "Il faut juste le dire très fort.",
+   "debut": 25.24,
+   "fin": 26.77
+  },
+  {
+   "texte": "Tout en haut du gâteau, il y a la cerise.",
+   "debut": 26.98,
+   "fin": 29.83
+  },
+  {
+   "texte": "C'est la maison du maire. Personne n'a le droit d'y monter.",
+   "debut": 30.04,
+   "fin": 32.87
+  },
+  {
+   "texte": "Lundi, la chaleur arrive. Trente degrés.",
+   "debut": 33.12,
+   "fin": 34.42
+  },
+  {
+   "texte": "Mardi, trente-cinq. Les trottoirs commencent à couler.",
+   "debut": 34.63,
+   "fin": 36.7
+  },
+  {
+   "texte": "Le chef des pompiers, Brutus, cherche le coupable.",
+   "debut": 36.93,
+   "fin": 39.37
+  },
+  {
+   "texte": "Il renifle chaque cheminée. Il a arrêté douze suspects.",
+   "debut": 39.59,
+   "fin": 42.38
+  },
+  {
+   "texte": "Un papi avec une loupe. Un chat qui avait chaud. Un radiateur.",
+   "debut": 42.58,
+   "fin": 45.75
+  },
+  {
+   "texte": "Mercredi, quarante degrés. Mon école glisse de deux mètres.",
+   "debut": 45.97,
+   "fin": 49.03
+  },
+  {
+   "texte": "Brutus débarque chez moi.",
+   "debut": 49.29,
+   "fin": 50.45
+  },
+  {
+   "texte": "Il trouve mon dessin de gâteau d'anniversaire. Avec une bougie.",
+   "debut": 50.68,
+   "fin": 54.37
+  },
+  {
+   "texte": "Préméditation, il dit.",
+   "debut": 54.58,
+   "fin": 55.6
+  },
+  {
+   "texte": "Jeudi, mon procès. Le juge transpire à grosses gouttes.",
+   "debut": 55.77,
+   "fin": 58.2
+  },
+  {
+   "texte": "Soudain, la cerise commence à pencher.",
+   "debut": 58.4,
+   "fin": 60.2
+  },
+  {
+   "texte": "Toute la ville lève la tête.",
+   "debut": 60.45,
+   "fin": 61.56
+  },
+  {
+   "texte": "De la fumée sort de la cerise.",
+   "debut": 61.82,
+   "fin": 63.38
+  },
+  {
+   "texte": "Brutus grimpe tout en haut. Il défonce la porte.",
+   "debut": 63.59,
+   "fin": 66.06
+  },
+  {
+   "texte": "Dedans, le maire. Chapeau pointu. Un gâteau dans le gâteau.",
+   "debut": 66.28,
+   "fin": 69.59
+  },
+  {
+   "texte": "Avec soixante-dix bougies allumées.",
+   "debut": 69.86,
+   "fin": 71.36
+  },
+  {
+   "texte": "C'était son anniversaire. Depuis une semaine.",
+   "debut": 71.56,
+   "fin": 73.85
+  },
+  {
+   "texte": "Brutus souffle les bougies. Une par une.",
+   "debut": 74.07,
+   "fin": 76.14
+  },
+  {
+   "texte": "Ça lui a pris quarante minutes.",
+   "debut": 76.39,
+   "fin": 77.73
+  },
+  {
+   "texte": "Le maire a pris un an. Dans le frigo.",
+   "debut": 77.96,
+   "fin": 79.83
+  },
+  {
+   "texte": "Et moi, le lendemain, j'ai fait un vœu. Très fort.",
+   "debut": 80.03,
+   "fin": 82.73
+  },
+  {
+   "texte": "Que la ville sente un peu moins le caramel brûlé.",
+   "debut": 82.98,
+   "fin": 85.06
+  },
+  {
+   "texte": "Dans cette ville, le feu est interdit. Même pour lui.",
+   "debut": 85.27,
+   "fin": 88.16
+  }
+ ],
+ "voix": "enregistrée"
+}

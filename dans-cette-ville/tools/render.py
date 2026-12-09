@@ -59,6 +59,34 @@ name = os.path.basename(EP)
 mix = audio.mix(EP, DUR, events, os.path.join(HERE, '..', 'assets', 'boucle_serie.wav'))
 audio.write_wav(f'{EP}/mix_brut.wav', mix)
 
+# --- plans 3D : rendus une fois, en parallèle, gardés en cache (episodes/<ep>/cache_<largeur>/)
+if getattr(plans, 'PRERENDU', False):
+    import multiprocessing as mp, glob
+    CACHE = f"{EP}/cache_{getattr(plans, 'RES', (0, 0))[0]}"
+    os.makedirs(CACHE, exist_ok=True)
+    if '--refaire' in sys.argv:
+        for f in glob.glob(f'{CACHE}/*.png'):
+            os.remove(f)
+    only = None
+    if '--plans' in sys.argv:
+        only = [int(x) for x in sys.argv[sys.argv.index('--plans') + 1].split(',')]
+
+    def _bg(i):
+        path = f'{CACHE}/plan_{i:02d}.png'
+        if not os.path.exists(path):
+            shots[i]['bg']().save(path)
+        return i
+
+    todo = [i for i in range(len(shots)) if only is None or i in only]
+    with mp.get_context('fork').Pool(int(os.environ.get('COEURS', '4'))) as pool:
+        for k, i in enumerate(pool.imap_unordered(_bg, todo)):
+            print(f'plan 3D {i} prêt ({k + 1}/{len(todo)})', flush=True)
+    for i, s_ in enumerate(shots):
+        path = f'{CACHE}/plan_{i:02d}.png'
+        if os.path.exists(path):
+            s_['bg'] = (lambda p=path: Image.open(p).convert('RGB'))
+
+
 # --- sous-titres : mot courant
 def word_at(t):
     for w in words:
@@ -97,14 +125,17 @@ def frame(t, cache={}):
             lib.counter(img, txt, x, y, sc, *(opt or []))
         elif kind == 'dessin' and sc > 0.01:
             txt(img, x, y, sc)
-    w = word_at(t)
+    w = word_at(t) if getattr(plans, 'SOUS_TITRES', True) else None
     if w:
         lib.subtitle(img, w['mot'].upper().rstrip('.,') if w['mot'] not in ('Dessous ?',) else 'DESSOUS ?', lib.pop(t, w['debut']))
     return img
 
 
 if PREVIEW:
+    sel = globals().get('only')
     for i, s in enumerate(shots):
+        if sel is not None and i not in sel:
+            continue
         t = (s['start'] + s['end']) / 2
         frame(t).save(f'{EP}/apercu_{i:02d}.jpg', quality=80)
     print('aperçus écrits'); sys.exit()
