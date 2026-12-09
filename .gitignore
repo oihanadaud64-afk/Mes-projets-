@@ -6,3 +6,5 @@ dans-cette-ville/episodes/*/video_seule.mp4
 dans-cette-ville/episodes/*/mix_brut.wav
 dans-cette-ville/episodes/*/apercu_*.jpg
 __pycache__/
+dans-cette-ville/episodes/*/essai_*.wav
+dans-cette-ville/episodes/*/timings_essai_*.json
