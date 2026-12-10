@@ -10,6 +10,7 @@ import lib, audio
 EP = sys.argv[1].rstrip('/')
 PREVIEW = '--preview' in sys.argv
 FPS = 30
+FPS_A = 12      # images d'animation des personnages par seconde
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 spec = importlib.util.spec_from_file_location('plans', f'{EP}/plans.py')
@@ -71,20 +72,56 @@ if getattr(plans, 'PRERENDU', False):
     if '--plans' in sys.argv:
         only = [int(x) for x in sys.argv[sys.argv.index('--plans') + 1].split(',')]
 
+    def _anim(i):
+        return getattr(shots[i]['bg'], 'ashot', None)
+
+    def _nk(i):
+        return int((shots[i]['end'] - shots[i]['start']) * FPS_A) + 2
+
     def _bg(i):
         path = f'{CACHE}/plan_{i:02d}.png'
         if not os.path.exists(path):
-            shots[i]['bg']().save(path)
+            a = _anim(i)
+            if a is None:
+                shots[i]['bg']().save(path)
+            else:
+                img, dep = a.bg()
+                np.save(f'{CACHE}/plan_{i:02d}_prof.npy', dep.astype(np.float32))
+                img.save(path)
         return i
+
+    _deps = {}
+
+    def _layer(job):
+        i, k = job
+        path = f'{CACHE}/anim_{i:02d}/{k:03d}.png'
+        if not os.path.exists(path):
+            if i not in _deps:
+                _deps[i] = np.load(f'{CACHE}/plan_{i:02d}_prof.npy')
+            _anim(i).layer(k / FPS_A, _deps[i]).save(path)
+        return job
 
     todo = [i for i in range(len(shots)) if only is None or i in only]
     with mp.get_context('fork').Pool(int(os.environ.get('COEURS', '4'))) as pool:
         for k, i in enumerate(pool.imap_unordered(_bg, todo)):
             print(f'plan 3D {i} prêt ({k + 1}/{len(todo)})', flush=True)
+    if PREVIEW:   # aperçu : une seule image d'animation, au milieu du plan
+        jobs = [(i, _nk(i) // 2) for i in todo if _anim(i)]
+    else:
+        jobs = [(i, k) for i in todo if _anim(i) for k in range(_nk(i))]
+    for i in {j[0] for j in jobs}:
+        os.makedirs(f'{CACHE}/anim_{i:02d}', exist_ok=True)
+    with mp.get_context('fork').Pool(int(os.environ.get('COEURS', '4'))) as pool:
+        for k, j in enumerate(pool.imap(_layer, jobs, chunksize=3)):
+            if k % 50 == 0:
+                print(f'animation {k}/{len(jobs)}', flush=True)
     for i, s_ in enumerate(shots):
         path = f'{CACHE}/plan_{i:02d}.png'
         if os.path.exists(path):
             s_['bg'] = (lambda p=path: Image.open(p).convert('RGB'))
+    for i, s_ in enumerate(shots):
+        if os.path.isdir(f'{CACHE}/anim_{i:02d}'):
+            s_['anim_dir'] = f'{CACHE}/anim_{i:02d}'
 
 
 # --- sous-titres : mot courant
@@ -103,6 +140,20 @@ def frame(t, cache={}):
         cache[k] = s['bg']()
     bg = cache[k]
     tl = t - s['start']; d = s['end'] - s['start']
+    if s.get('anim_dir'):
+        fs = sorted(os.listdir(s['anim_dir']))
+        kk = min(int(tl * FPS_A), int(fs[-1][:3])) if fs else None
+        if kk is not None:
+            f = f"{s['anim_dir']}/{kk:03d}.png"
+            if not os.path.exists(f):
+                f = f"{s['anim_dir']}/{fs[len(fs) // 2]}"
+            ck = (k, f)
+            if ck not in cache:
+                for key in [x for x in cache if isinstance(x, tuple)]:
+                    del cache[key]
+                lay = Image.open(f).convert('RGBA').resize(bg.size, Image.BILINEAR)
+                cache[ck] = Image.alpha_composite(bg.convert('RGBA'), lay).convert('RGB')
+            bg = cache[ck]
     zoom = 1.0 + s.get('zoom', 0.07) * min(tl / max(d, 0.1), 1.0)
     fx, fy = s.get('focus', (0.5, 0.45))
     cw, ch = lib.RW / zoom, lib.RH / zoom

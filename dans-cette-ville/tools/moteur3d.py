@@ -219,8 +219,9 @@ def material(p, q, n_l, wp, t):
 
 # ------------------------------------------------------------------ rendu
 def render(prims, cam, W, H, sky, sun_dir=(-0.5, 0.75, 0.45), sun_col=(1.0, 0.86, 0.68), amb_col=(0.55, 0.65, 0.9),
-           haze_col=None, haze=0.004, tile=48, steps=110, tmax=600.0, shadows=True, ao=True, night=False):
-    """Renvoie (image float H×W×3, profondeur H×W)."""
+           haze_col=None, haze=0.004, tile=48, steps=110, tmax=600.0, shadows=True, ao=True, night=False, occluders=()):
+    """Renvoie (image float H×W×3, profondeur H×W).
+    occluders : primitives invisibles à la caméra mais qui projettent ombres et occlusion (décor d'un plan animé)."""
     sun = np.array(sun_dir, float); sun /= np.linalg.norm(sun)
     sun_col = np.array(sun_col); amb_col = np.array(amb_col)
     D = cam.rays(W, H)
@@ -284,7 +285,7 @@ def render(prims, cam, W, H, sky, sun_dir=(-0.5, 0.75, 0.45), sun_col=(1.0, 0.86
             if shadows:
                 c0 = pts.mean(0); spread = norm(pts - c0).max()
                 cand = []
-                for p in prims:
+                for p in list(prims) + list(occluders):
                     if not p['shadow']:
                         continue
                     v = p['c'] - c0; along = v @ sun
@@ -307,8 +308,12 @@ def render(prims, cam, W, H, sky, sun_dir=(-0.5, 0.75, 0.45), sun_col=(1.0, 0.86
             occ = np.ones(len(pts))
             if ao:
                 acc = np.zeros(len(pts))
+                asp = sp
+                if len(occluders):
+                    c0 = pts.mean(0); spread = norm(pts - c0).max()
+                    asp = sp + [p for p in occluders if norm(p['c'] - c0) < p['bound'] + spread + 1.7]
                 for k, hstep in enumerate((0.15, 0.4, 0.9, 1.6)):
-                    dd = scene_sdf(sp, pts + nrm * hstep)[0]
+                    dd = scene_sdf(asp, pts + nrm * hstep)[0]
                     acc += (hstep - np.minimum(dd, hstep)) / (k + 1)
                 occ = np.clip(1 - 0.55 * acc, 0.15, 1)
             ndl = np.clip(nrm @ sun, 0, 1)

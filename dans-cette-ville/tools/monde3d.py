@@ -19,19 +19,33 @@ def face_tex(expr):
 
 
 def character(x, z, yaw=0.0, s=0.4, y=0.0, shirt=(60, 140, 230), pants=(50, 60, 90), skin=SKIN, hair=(90, 55, 30),
-              hairstyle='short', hat=None, expr=None, arms=('down', 'down'), extras=(), shoes=(40, 35, 40), lean=0.0):
-    """Personnage façon blocs arrondis. Hauteur ≈ 6·s. Regarde vers +z quand yaw = 0."""
+              hairstyle='short', hat=None, expr=None, arms=('down', 'down'), extras=(), shoes=(40, 35, 40), lean=0.0,
+              legs=(0.0, 0.0), head=(0.0, 0.0, 0.0), bob=0.0):
+    """Personnage façon blocs arrondis. Hauteur ≈ 6·s. Regarde vers +z quand yaw = 0.
+    Animation : legs = (angle jambe gauche, droite) en radians (avant/arrière), head = (lacet, inclinaison, roulis),
+    bob = décalage vertical du corps (en unités de personnage), arms = modes nommés ou ('pr', tangage, roulis)."""
     out = []
     Ry = rot_y(yaw) @ rot_x(lean)
     base = np.array([x, y, z], float)
+    body_up = np.array([0, bob, 0.0])
+    HEAD_PIV = np.array([0, 4.15, 0.0])
+    Rh = rot_y(head[0]) @ rot_x(head[1]) @ rot_z(head[2])
+    state = {'head': False, 'body': False}
 
     def add(t, c, h, col, r=0.0, R=np.eye(3), mat='flat', tex=None):
-        c = np.array(c, float) * s
+        c = np.array(c, float)
+        if state['head']:
+            c = HEAD_PIV + Rh @ (c - HEAD_PIV); R = Rh @ R
+        if state['body']:
+            c = c + body_up
+        c = c * s
         out.append(P(t, base + Ry @ c, np.array(h, float) * s, col, r * s, Ry @ R, mat, tex))
 
-    for sx in (-1, 1):
-        add('box', (sx * 0.48, 1.05, 0), (0.44, 0.98, 0.46), pants, 0.14)
-        add('box', (sx * 0.48, 0.16, 0.08), (0.47, 0.16, 0.55), shoes, 0.12)
+    for sx, a in zip((-1, 1), legs):
+        hip = np.array([sx * 0.48, 2.0, 0.0]); Rl = rot_x(-a)
+        add('box', hip + Rl @ np.array([0, -0.95, 0]), (0.44, 0.98, 0.46), pants, 0.14, Rl)
+        add('box', hip + Rl @ np.array([0, -1.84, 0.08]), (0.47, 0.16, 0.55), shoes, 0.12, Rl)
+    state['body'] = True
     add('box', (0, 3.05, 0), (1.0, 1.05, 0.56), shirt, 0.2)
     if 'apron' in extras:
         add('box', (0, 2.7, 0.5), (0.75, 1.0, 0.08), (250, 250, 250), 0.06)
@@ -57,10 +71,13 @@ def character(x, z, yaw=0.0, s=0.4, y=0.0, shirt=(60, 140, 230), pants=(50, 60, 
             R = rot_z(-side * 0.45)
         elif mode == 'out':
             R = rot_z(side * 1.0)
+        elif isinstance(mode, tuple):
+            R = rot_z(side * mode[2]) @ rot_x(-mode[1])
         else:
             R = rot_z(side * 0.06)
         add('box', piv + R @ np.array([0, -0.95, 0]), (0.42, 0.95, 0.45), shirt, 0.14, R)
         add('box', piv + R @ np.array([0, -1.72, 0]), (0.43, 0.26, 0.46), skin, 0.14, R)
+    state['head'] = True
     hx = (0, 4.98, 0)
     add('box', hx, (0.86, 0.8, 0.8), skin, 0.34, mat='face', tex=face_tex(expr or {}))
     if hairstyle == 'short':

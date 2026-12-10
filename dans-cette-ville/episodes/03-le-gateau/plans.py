@@ -8,6 +8,7 @@ import lib
 import moteur3d as m3
 from moteur3d import P, rot_x, rot_y, rot_z
 import monde3d as w3
+import anim3d as a3
 
 DUREE = 90.0
 SOUS_TITRES = False
@@ -48,6 +49,10 @@ def cam_body(x, z, s=S, yaw=0.0, y=0.0, dist=17.0, side=0.0, fov=38, up=0.0):
 
 # ------------------------------------------------------------------ rendu d'un plan
 def shot(build, cam, night=False, aperture=0.55, focus=None, sky=None):
+    actors = getattr(build, 'actors', [])
+    if actors and os.environ.get('ANIM', '1') == '1':
+        return AnimBG(a3.AShot(build, actors, cam, night, aperture, focus, sky, res=RES,
+                               res_a=(RES[0] * 5 // 6, RES[0] * 5 // 6 * 16 // 9)))
     def f():
         prims = build()
         skyimg = sky() if sky else lib.sky(lib.NIGHT if night else w3.DAY)
@@ -57,21 +62,43 @@ def shot(build, cam, night=False, aperture=0.55, focus=None, sky=None):
     return f
 
 
+class AnimBG:
+    """Plan avec personnages animés : render.py rend le décor une fois puis les personnages image par image."""
+    def __init__(self, ashot):
+        self.ashot = ashot
+
+    def __call__(self):
+        return self.ashot.bg()[0]
+
+
+class ActorB:
+    def __init__(self, actor):
+        self.actor = actor
+
+
 def town(**kw):
     return lambda: w3.cake_town(**kw) + w3.hills()
 
 
 def plus(*builders):
+    actors = [b.actor for b in builders if isinstance(b, ActorB)]
+    statics = [b for b in builders if not isinstance(b, ActorB)]
+
     def f():
         out = []
-        for b in builders:
+        for b in statics:
             out += b() if callable(b) else b
+        if os.environ.get('ANIM', '1') != '1':
+            for a in actors:
+                out += a.prims(0.0)[0]
         return out
+    f.actors = actors
     return f
 
 
-def ch(x, z, who, expr, yaw=0.0, s=S, **kw):
-    return lambda: w3.character(x, z, yaw, s, expr=expr, **{**who, **kw})
+def ch(x, z, who, expr, yaw=0.0, s=S, motion='idle', **kw):
+    """Personnage animé (motion : voir anim3d.pose)."""
+    return ActorB(a3.Actor(x, z, who, expr, motion, yaw, s, **kw))
 
 
 def fridge_open(x, z, s=1.0, night=False):
@@ -164,7 +191,10 @@ PLANS = [
     dict(mot=(0, 0), bg=shot(town(), m3.Camera((115, 75, 140), (0, -8, -8), 38), aperture=0.08),
          label='GÂTEAUVILLE', sfx=[((0, 0), 'ding', -14)], zoom=0.06),
     dict(mot=(0, 6), bg=shot(town(), m3.Camera((-80, 6, 95), (0, -6, 0), 40), aperture=0.1), zoom=0.08),
-    dict(mot=(0, 8), bg=shot(town(), STREET_CAM, aperture=0.35, focus=30), pops=[((0, 9), 'dessin', panneau_feu, 540, 560)],
+    dict(mot=(0, 8), bg=shot(plus(town(), ch(-1.6, 6, GENS[1], dict(mouth='smile'), motion='walk'),
+                                  ch(1.8, 0, GENS[3], dict(mouth='smile'), yaw=math.pi, motion='walk'),
+                                  ch(-1.0, -8, GENS[4], dict(mouth='smile'), yaw=math.pi, motion='walk')),
+                             STREET_CAM, aperture=0.35, focus=30), pops=[((0, 9), 'dessin', panneau_feu, 540, 560)],
          sfx=[((0, 9), 'impact', -10)]),
     # 1 — une seule flamme
     dict(mot=(1, 0), bg=shot(plus(town(), lambda: w3.match(0, 5.0, 14, 1.0)), m3.Camera((0, 7.2, 19), (0, 6.8, 13), 34),
@@ -173,7 +203,9 @@ PLANS = [
          sfx=[((1, 7), 'impact', -8)]),
     # 2-4 — la ville
     dict(mot=(2, 0), bg=shot(town(), m3.Camera((-1.5, 3.2, 14), (6.5, 5.5, 4), 40), aperture=0.3)),
-    dict(mot=(3, 0), bg=shot(town(), m3.Camera((1.2, 0.7, 16), (0, 1.2, -10), 40), aperture=0.5, focus=9), zoom=0.1),
+    dict(mot=(3, 0), bg=shot(plus(town(), ch(-1.9, 3, GENS[0], dict(mouth='smile'), motion='walk'),
+                                  ch(2.0, -4, GENS[3], dict(mouth='grin'), yaw=math.pi, motion='walk')),
+                             m3.Camera((1.2, 0.7, 16), (0, 1.2, -10), 40), aperture=0.5, focus=9), zoom=0.1),
     dict(mot=(4, 0), bg=shot(plus(town(), ch(0.5, 8, GENS[0], dict(eyes='wide', brows='worried', mouth='teeth', sweat=True),
                                             arms=('out', 'up'), lean=-0.12)), cam_body(0.5, 8, side=0.4))),
     # 5 — boulanger
@@ -193,7 +225,7 @@ PLANS = [
     dict(mot=(7, 0), bg=shot(plus(town(), ch(0, 8, NOE, dict(mouth='grin', brows='up'))), cam_gp(0, 8, side=0.15)),
          label='NOÉ · 11 ANS'),
     dict(mot=(8, 0), bg=shot(plus(town(), ch(0, 8, NOE, dict(eyes='happy', mouth='grin'), arms=('down', 'wave'))),
-                             cam_body(0, 8, side=-0.3)), pops=[((8, 2), *cpt('J-1'))]),
+                             cam_body(0, 8, side=-0.3)), pops=[((8, 2), *cpt('J-1', y=1300))]),
     dict(mot=(9, 0), bg=shot(plus(town(), ch(0, 6.0, NOE, dict(brows='worried', mouth='frown')),
                                   lambda: w3.desk(0, 0, 7.6, 1.2, 1.0, 0.8, (200, 160, 120)) + w3.small_cake(0, 1.15, 7.6, 0.32)),
                              m3.Camera((0.5, 3.6, 11.0), (0, 1.7, 6.0), 36), aperture=0.5)),
@@ -277,7 +309,7 @@ PLANS = [
          sfx=[((26, 2), 'poof', -10)]),
     dict(mot=(27, 0), bg=shot(plus(town(cherry_tilt=0.28, smoke=True), ch(5, -46, BRUTUS, dict(brows='angry', mouth='teeth'),
                                                                           y=6.0, s=0.5, yaw=math.pi + 0.3, lean=0.35, arms=('up', 'up'))),
-                              m3.Camera((14, 6, -30), (3, 9, -50), 40), aperture=0.3)),
+                              m3.Camera((11, 8.5, -37), (4.5, 8.0, -47), 40), aperture=0.3)),
     dict(mot=(27, 5), bg=shot(plus(town(cherry_tilt=0.28, smoke=True), ch(0, -44.0, BRUTUS, dict(brows='angry', mouth='teeth'),
                                                                           y=12.4, s=0.5, yaw=math.pi, arms=('forward', 'down'))),
                               m3.Camera((5, 15.5, -36), (0, 15, -48), 40), aperture=0.35), shake=(27, 6),
@@ -293,9 +325,9 @@ PLANS = [
          pops=[((29, 1), *cpt('70', 300))], sfx=[((29, 1), 'ding', -12)]),
     dict(mot=(30, 0), bg=shot(plus(cherry_room, ch(0, 0, MAIRE_FETE, dict(eyes='side', mouth='grin', blush=True))),
                               cam_gp(0, 0, side=0.3), sky=lambda: lib.indoor()), pops=[((30, 3), *cpt('7 JOURS'))]),
-    dict(mot=(31, 0), bg=shot(plus(cherry_room, ch(-1.2, -1.5, BRUTUS, dict(eyes='closed', mouth='bigo'), s=0.48, yaw=0.5, lean=0.2),
-                                   lambda: w3.desk(1.4, 0, 0.5, 2.0, 2.0, 1.2, (230, 220, 210)) + w3.small_cake(1.4, 2.15, 0.5, 0.75, candles=30)),
-                              m3.Camera((3.5, 4.2, 8), (0, 3.2, 0), 40), sky=lambda: lib.indoor(), aperture=0.3)),
+    dict(mot=(31, 0), bg=shot(plus(cherry_room, ch(0, -1.3, BRUTUS, dict(eyes='closed', mouth='bigo'), s=0.48),
+                                   lambda: w3.desk(0, 0, 0.5, 2.0, 0.9, 1.1, (230, 220, 210)) + w3.small_cake(0, 1.05, 0.5, 0.32, candles=20)),
+                              m3.Camera((1.0, 2.6, 6.5), (0, 2.0, -0.6), 40), sky=lambda: lib.indoor(), aperture=0.3)),
     dict(mot=(31, 4), bg=shot(plus(cherry_room, lambda: w3.small_cake(0, 0, 0, 1.6, candles=45, lit=False),
                                    lambda: [P('ell', (0.5 + k * 0.6, 4.6 + k * 0.5, 0.5), (0.3 + k * 0.15,) * 3, (220, 220, 225),
                                               shadow=False) for k in range(4)]),
@@ -320,3 +352,13 @@ PLANS = [
                                    ch(0, 6, MAIRE_FETE, dict(eyes='side', brows='worried', mouth='frown', blush=True))),
                               cam_gp(0, 6, dist=9), night=True), sfx=[((36, 7), 'swell', -10)]),
 ]
+
+# ------------------------------------------------------------------ mouvements des personnages, plan par plan
+MOUVEMENTS = {7: ['slip'], 11: ['shiver'], 12: ['talk'], 13: ['wave'], 15: ['talk'], 16: ['talk', 'idle'],
+              17: ['shout'], 20: ['wave'], 21: ['talk'], 26: ['talk'], 27: ['sniff'], 29: ['talk'],
+              34: ['talk', 'shiver'], 37: ['talk'], 38: ['talk', 'idle'], 39: ['shiver'], 41: ['look_up'] * 5,
+              43: ['climb'], 44: ['kick'], 45: ['shrug'], 46: ['talk'], 48: ['talk'], 49: ['blow'], 51: ['blow'],
+              52: ['shiver'], 54: ['shout'], 57: ['shiver']}
+for _i, _m in MOUVEMENTS.items():
+    for _a, _mv in zip(PLANS[_i]['bg'].ashot.actors, _m):
+        _a.motion = _mv
